@@ -1,0 +1,37 @@
+{
+  "name": "Physical · App do Sócio",
+  "short_name": "Sócio",
+  "description": "A app móvel do sócio: cartão de acesso QR/NFC, reservas de aulas, planos de treino, videoaulas, chat com o treinador e gestão da adesão.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#EE0303",
+  "theme_color": "#EE0303",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-maskable-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "orientation": "portrait"
+}
