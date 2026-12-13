@@ -1,0 +1,84 @@
+<!DOCTYPE html><html lang="pt-PT"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Physical — Criar conta (erro)</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"></script>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Oswald:wght@400;500;600;700&family=Montserrat:wght@400;500;600;700&display=swap');
+:root{ --red:#EE0303; --graphite:#262626; --grey:#747474; --line:#D1D1D1; --gold1:#5B4A3A; --gold2:#B99B78; }
+*{ box-sizing:border-box; }
+.font-bebas{ font-family:'Bebas Neue', sans-serif; letter-spacing:0.02em; }
+.font-oswald{ font-family:'Oswald', sans-serif; }
+.font-mont{ font-family:'Montserrat', sans-serif; }
+.glass{ background:rgba(255,255,255,0.05); backdrop-filter:blur(20px); -webkit-backdrop-filter:blur(20px); border:1px solid rgba(255,255,255,0.08); }
+.err-field{ border:1px solid var(--red); background:rgba(238,3,3,0.08); }
+::-webkit-scrollbar{ display:none; }
+html{ background-color:#000000; }
+</style>
+
+<style id="i18n-css">.i18n-en{display:none}.lang-en .i18n-pt{display:none}.lang-en .i18n-en{display:inline}</style>
+</head>
+<body>
+<div class="w-[375px] h-[812px] mx-auto flex flex-col overflow-hidden" style="background:linear-gradient(180deg,#000000 0%,#0E0E0E 100%);">
+  <div class="flex items-center justify-end pt-6 px-6">
+    <div class="flex items-center font-oswald text-[11px] tracking-widest text-white glass rounded-full px-3 py-1.5"><span class="text-white">PT</span><span class="text-[var(--grey)] mx-1">|</span><span class="text-[var(--grey)]">EN</span></div>
+  </div>
+  <div class="flex-1 flex flex-col justify-center px-6">
+    <h1 class="font-bebas text-white text-5xl leading-none"><span class="i18n-pt">CRIAR</span><span class="i18n-en">CREATE</span><br><span class="i18n-pt">CONTA</span><span class="i18n-en">ACCOUNT</span></h1>
+    <p class="font-mont text-sm text-[var(--line)] mt-3"><span class="i18n-pt">Cria a tua conta para reservares aulas e acederes ao clube.</span><span class="i18n-en">Create your account to book classes and access the club.</span></p>
+
+    <div class="mt-6 glass rounded-2xl px-4 py-3 flex items-start gap-3" style="border-color:rgba(238,3,3,0.5);background:rgba(238,3,3,0.10);">
+      <iconify-icon icon="lucide:alert-circle" class="text-[var(--red)] text-lg mt-0.5"></iconify-icon>
+      <div>
+        <p class="font-oswald text-sm text-white tracking-wide"><span class="i18n-pt">Não foi possível criar a conta</span><span class="i18n-en">Couldn&#x27;t create account</span></p>
+        <p class="font-mont text-xs text-[var(--line)] mt-0.5"><span class="i18n-pt">Corrige os campos assinalados e tenta novamente.</span><span class="i18n-en">Fix the highlighted fields and try again.</span></p>
+      </div>
+    </div>
+
+    <div class="mt-4 space-y-3">
+      <div class="glass rounded-2xl px-4 py-3.5 flex items-center gap-3"><iconify-icon icon="lucide:user" class="text-[var(--grey)]"></iconify-icon><span class="font-mont text-sm text-white">Rui Silva</span></div>
+      <div>
+        <div class="err-field rounded-2xl px-4 py-3.5 flex items-center gap-3"><iconify-icon icon="lucide:mail" class="text-[var(--red)]"></iconify-icon><span class="font-mont text-sm text-white">rui.silva@email.pt</span></div>
+        <p class="font-mont text-xs text-[var(--red)] pl-1 mt-1 flex items-center gap-1"><iconify-icon icon="lucide:x-circle" class="text-sm"></iconify-icon><span class="i18n-pt">Este e-mail já está registado.</span><span class="i18n-en">This email is already registered.</span></p>
+      </div>
+      <div>
+        <div class="err-field rounded-2xl px-4 py-3.5 flex items-center gap-3"><iconify-icon icon="lucide:lock" class="text-[var(--red)]"></iconify-icon><span class="font-mont text-sm text-white tracking-widest">••••••</span><iconify-icon icon="lucide:eye" class="text-[var(--grey)] ml-auto"></iconify-icon></div>
+        <p class="font-mont text-xs text-[var(--red)] pl-1 mt-1 flex items-center gap-1"><iconify-icon icon="lucide:x-circle" class="text-sm"></iconify-icon><span class="i18n-pt">Usa pelo menos 8 caracteres, com números.</span><span class="i18n-en">Use at least 8 characters, including numbers.</span></p>
+      </div>
+      <label class="flex items-start gap-2 pl-1 pt-1">
+        <span class="w-4 h-4 mt-0.5 rounded-sm border inline-block shrink-0" style="border-color:var(--red);"></span>
+        <span class="font-mont text-xs text-[var(--line)]"><span class="i18n-pt">Aceito os Termos e a Política de Privacidade</span><span class="i18n-en">I accept the Terms and Privacy Policy</span></span>
+      </label>
+      <p class="font-mont text-xs text-[var(--red)] pl-1 flex items-center gap-1"><iconify-icon icon="lucide:x-circle" class="text-sm"></iconify-icon><span class="i18n-pt">Tens de aceitar os Termos para criar conta.</span><span class="i18n-en">You must accept the Terms to create an account.</span></p>
+    </div>
+
+    <a id="cc-submit" href="#" class="rounded-full w-full bg-[var(--red)] py-4 flex items-center justify-center mt-5"><span class="font-bebas text-white text-xl tracking-widest"><span class="i18n-pt">CRIAR CONTA</span><span class="i18n-en">CREATE ACCOUNT</span></span></a>
+    <p class="text-center font-mont text-xs text-[var(--grey)] mt-5"><span class="i18n-pt">Já tens conta?</span><span class="i18n-en">Already have an account?</span> <a id="cc-login" href="02.html" class="text-[var(--red)] font-semibold"><span class="i18n-pt">Entrar</span><span class="i18n-en">Sign in</span></a></p>
+  </div>
+</div>
+
+<script id="i18n-js">
+(function(){
+ function setLang(l){
+  var en=(l==='en');
+  document.body.classList.toggle('lang-en',en);
+  document.documentElement.lang=en?'en':'pt-PT';
+  document.querySelectorAll('[data-en-ph]').forEach(function(el){el.setAttribute('placeholder',en?el.getAttribute('data-en-ph'):el.getAttribute('data-pt-ph'));});
+  document.querySelectorAll('[data-en-val]').forEach(function(el){el.value=en?el.getAttribute('data-en-val'):el.getAttribute('data-pt-val');});
+  document.querySelectorAll('[data-en-title]').forEach(function(el){el.setAttribute('title',en?el.getAttribute('data-en-title'):el.getAttribute('data-pt-title'));});
+  document.querySelectorAll('option[data-en]').forEach(function(el){el.textContent=en?el.getAttribute('data-en'):el.getAttribute('data-pt');});
+  try{localStorage.setItem('physical-lang',l);}catch(e){}
+ }
+ window.__setLang=setLang;
+ document.addEventListener('click',function(e){
+  var el=e.target; if(!el||!el.textContent) return;
+  var t=el.textContent.trim();
+  if(t==='EN'||t==='ENGLISH'){setLang('en');}
+  else if(t==='PT'||t.indexOf('PORTUGU')===0){setLang('pt');}
+ },true);
+ var s=null; try{s=localStorage.getItem('physical-lang');}catch(e){}
+ if(s==='en') setLang('en');
+})();
+</script>
+</body></html>

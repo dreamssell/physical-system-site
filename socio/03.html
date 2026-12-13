@@ -1,0 +1,71 @@
+<!DOCTYPE html><html lang="pt-PT"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Physical — CRIAR CONTA</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"></script>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Oswald:wght@400;500;600;700&family=Montserrat:wght@400;500;600;700&display=swap');
+:root{ --red:#EE0303; --graphite:#262626; --grey:#747474; --line:#D1D1D1; --gold1:#5B4A3A; --gold2:#B99B78; }
+*{ box-sizing:border-box; }
+.font-bebas{ font-family:'Bebas Neue', sans-serif; letter-spacing:0.02em; }
+.font-oswald{ font-family:'Oswald', sans-serif; }
+.font-mont{ font-family:'Montserrat', sans-serif; }
+.glass{ background:rgba(255,255,255,0.05); backdrop-filter:blur(20px); -webkit-backdrop-filter:blur(20px); border:1px solid rgba(255,255,255,0.08); }
+.glass-nav{ background:rgba(10,10,10,0.55); backdrop-filter:blur(24px); -webkit-backdrop-filter:blur(24px); }
+.gold-text{ background:linear-gradient(120deg,var(--gold1),var(--gold2)); -webkit-background-clip:text; background-clip:text; color:transparent; }
+::-webkit-scrollbar{ display:none; }
+html{ background-color:#000000; }
+</style>
+
+<style id="i18n-css">.i18n-en{display:none}.lang-en .i18n-pt{display:none}.lang-en .i18n-en{display:inline}</style>
+</head>
+<body>
+<div class="w-[375px] h-[812px] mx-auto flex flex-col overflow-hidden" style="background:linear-gradient(180deg,#000000 0%,#0E0E0E 100%);">
+  <header class="shrink-0 pt-14 px-5 pb-3">
+    <div class="flex items-center gap-3">
+      <a id="registo-back" href="02.html" class="w-9 h-9 rounded-full glass flex items-center justify-center"><iconify-icon icon="lucide:chevron-left" class="text-white text-xl"></iconify-icon></a>
+      <h1 class="font-bebas text-white text-3xl leading-none tracking-tight"><span class="i18n-pt">CRIAR CONTA</span><span class="i18n-en">CREATE ACCOUNT</span></h1>
+    </div>
+  </header>
+  <main class="flex-1 overflow-y-auto px-5 pb-6">
+  <div class="pt-2">
+    <p class="font-mont text-sm text-[var(--line)]"><span class="i18n-pt">Cria a tua conta em 1 minuto. Sem papelada.</span><span class="i18n-en">Create your account in 1 minute. No paperwork.</span></p>
+    <div class="mt-6 space-y-4">
+      <div><p class="font-oswald text-[10px] tracking-widest text-[var(--grey)] uppercase mb-1.5"><span class="i18n-pt">Nome completo</span><span class="i18n-en">Full name</span></p><div class="glass rounded-2xl px-4 py-3.5 flex items-center gap-3"><iconify-icon icon="lucide:user" class="text-[var(--grey)]"></iconify-icon><span class="font-mont text-sm text-white">Rui Silva</span></div></div>
+      <div><p class="font-oswald text-[10px] tracking-widest text-[var(--grey)] uppercase mb-1.5"><span class="i18n-pt">Email</span><span class="i18n-en">Email</span></p><div class="glass rounded-2xl px-4 py-3.5 flex items-center gap-3"><iconify-icon icon="lucide:mail" class="text-[var(--grey)]"></iconify-icon><span class="font-mont text-sm text-white">rui.silva@email.pt</span></div></div>
+      <div><p class="font-oswald text-[10px] tracking-widest text-[var(--grey)] uppercase mb-1.5"><span class="i18n-pt">Telemóvel</span><span class="i18n-en">Mobile</span></p><div class="glass rounded-2xl px-4 py-3.5 flex items-center gap-3"><iconify-icon icon="lucide:phone" class="text-[var(--grey)]"></iconify-icon><span class="font-mont text-sm text-white">+351 912 345 678</span></div></div>
+      <div><p class="font-oswald text-[10px] tracking-widest text-[var(--grey)] uppercase mb-1.5"><span class="i18n-pt">Palavra-passe</span><span class="i18n-en">Password</span></p><div class="glass rounded-2xl px-4 py-3.5 flex items-center gap-3"><iconify-icon icon="lucide:lock" class="text-[var(--grey)]"></iconify-icon><span class="font-mont text-sm text-white">••••••••</span></div></div>
+    </div>
+    <label class="flex items-start gap-3 mt-5"><span class="w-5 h-5 rounded-md bg-[var(--red)] flex items-center justify-center mt-0.5"><iconify-icon icon="lucide:check" class="text-white text-xs"></iconify-icon></span><span class="font-mont text-[11px] text-[var(--grey)] leading-snug"><span class="i18n-pt">Aceito os termos, a política de privacidade e o tratamento dos meus dados (RGPD).</span><span class="i18n-en">I accept the terms, the privacy policy and the processing of my data (GDPR).</span></span></label>
+    <a id="registo-criar" href="05.html" class="rounded-full w-full bg-[var(--red)] py-4 flex items-center justify-center mt-4"><span class="font-bebas text-white text-xl tracking-widest"><span class="i18n-pt">CRIAR CONTA</span><span class="i18n-en">CREATE ACCOUNT</span></span></a>
+    <p class="text-center font-mont text-xs text-[var(--grey)] mt-4"><span class="i18n-pt">Já tens conta?</span><span class="i18n-en">Already have an account?</span> <a id="registo-login" href="02.html" class="text-[var(--red)] font-semibold"><span class="i18n-pt">Entrar</span><span class="i18n-en">Sign in</span></a></p>
+  </div>
+  </main>
+
+</div>
+
+<script id="i18n-js">
+(function(){
+ function setLang(l){
+  var en=(l==='en');
+  document.body.classList.toggle('lang-en',en);
+  document.documentElement.lang=en?'en':'pt-PT';
+  document.querySelectorAll('[data-en-ph]').forEach(function(el){el.setAttribute('placeholder',en?el.getAttribute('data-en-ph'):el.getAttribute('data-pt-ph'));});
+  document.querySelectorAll('[data-en-val]').forEach(function(el){el.value=en?el.getAttribute('data-en-val'):el.getAttribute('data-pt-val');});
+  document.querySelectorAll('[data-en-title]').forEach(function(el){el.setAttribute('title',en?el.getAttribute('data-en-title'):el.getAttribute('data-pt-title'));});
+  document.querySelectorAll('option[data-en]').forEach(function(el){el.textContent=en?el.getAttribute('data-en'):el.getAttribute('data-pt');});
+  try{localStorage.setItem('physical-lang',l);}catch(e){}
+ }
+ window.__setLang=setLang;
+ document.addEventListener('click',function(e){
+  var el=e.target; if(!el||!el.textContent) return;
+  var t=el.textContent.trim();
+  if(t==='EN'||t==='ENGLISH'){setLang('en');}
+  else if(t==='PT'||t.indexOf('PORTUGU')===0){setLang('pt');}
+ },true);
+ var s=null; try{s=localStorage.getItem('physical-lang');}catch(e){}
+ if(s==='en') setLang('en');
+})();
+</script>
+</body></html>

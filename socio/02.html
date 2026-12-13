@@ -1,0 +1,63 @@
+<!DOCTYPE html><html lang="pt-PT"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Physical — Login</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"></script>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Oswald:wght@400;500;600;700&family=Montserrat:wght@400;500;600;700&display=swap');
+:root{ --red:#EE0303; --graphite:#262626; --grey:#747474; --line:#D1D1D1; --gold1:#5B4A3A; --gold2:#B99B78; }
+*{ box-sizing:border-box; }
+.font-bebas{ font-family:'Bebas Neue', sans-serif; letter-spacing:0.02em; }
+.font-oswald{ font-family:'Oswald', sans-serif; }
+.font-mont{ font-family:'Montserrat', sans-serif; }
+.glass{ background:rgba(255,255,255,0.05); backdrop-filter:blur(20px); -webkit-backdrop-filter:blur(20px); border:1px solid rgba(255,255,255,0.08); }
+.glass-nav{ background:rgba(10,10,10,0.55); backdrop-filter:blur(24px); -webkit-backdrop-filter:blur(24px); }
+.gold-text{ background:linear-gradient(120deg,var(--gold1),var(--gold2)); -webkit-background-clip:text; background-clip:text; color:transparent; }
+::-webkit-scrollbar{ display:none; }
+html{ background-color:#000000; }
+</style>
+
+<style id="i18n-css">.i18n-en{display:none}.lang-en .i18n-pt{display:none}.lang-en .i18n-en{display:inline}</style>
+</head>
+<body>
+<div class="w-[375px] h-[812px] mx-auto flex flex-col overflow-hidden" style="background:linear-gradient(180deg,#000000 0%,#0E0E0E 100%);">
+  <div class="flex-1 flex flex-col justify-center px-6">
+    <h1 class="font-bebas text-white text-5xl leading-none"><span class="i18n-pt">BEM-VINDO</span><span class="i18n-en">WELCOME</span><br><span class="i18n-pt">DE VOLTA</span><span class="i18n-en">BACK</span></h1>
+    <p class="font-mont text-sm text-[var(--line)] mt-3"><span class="i18n-pt">Entra para aceder ao teu cartão, aulas e treino.</span><span class="i18n-en">Sign in to access your card, classes and workout.</span></p>
+    <div class="mt-8 space-y-3">
+      <div class="glass rounded-2xl px-4 py-3.5 flex items-center gap-3"><iconify-icon icon="lucide:mail" class="text-[var(--grey)]"></iconify-icon><span class="font-mont text-sm text-white">rui.silva@email.pt</span></div>
+      <div class="glass rounded-2xl px-4 py-3.5 flex items-center gap-3"><iconify-icon icon="lucide:lock" class="text-[var(--grey)]"></iconify-icon><span class="font-mont text-sm text-white tracking-widest">••••••••</span><iconify-icon icon="lucide:eye" class="text-[var(--grey)] ml-auto"></iconify-icon></div>
+    </div>
+    <div class="flex justify-end mt-3"><a id="login-forgot" href="04.html" class="font-mont text-xs text-[var(--grey)] underline"><span class="i18n-pt">Esqueci a palavra-passe</span><span class="i18n-en">Forgot password</span></a></div>
+    <a id="login-entrar" href="05.html" class="rounded-full w-full bg-[var(--red)] py-4 flex items-center justify-center mt-4"><span class="font-bebas text-white text-xl tracking-widest"><span class="i18n-pt">ENTRAR</span><span class="i18n-en">SIGN IN</span></span></a>
+    <div class="flex items-center gap-3 my-5"><div class="h-px bg-white/10 flex-1"></div><span class="font-oswald text-[10px] tracking-widest text-[var(--grey)]"><span class="i18n-pt">OU</span><span class="i18n-en">OR</span></span><div class="h-px bg-white/10 flex-1"></div></div>
+    <a id="login-apple" href="05.html" class="glass rounded-full w-full py-3.5 flex items-center justify-center gap-2"><iconify-icon icon="lucide:apple" class="text-white"></iconify-icon><span class="font-bebas text-white text-base tracking-widest"><span class="i18n-pt">CONTINUAR COM APPLE</span><span class="i18n-en">CONTINUE WITH APPLE</span></span></a>
+    <p class="text-center font-mont text-xs text-[var(--grey)] mt-5"><span class="i18n-pt">Novo na Physical?</span><span class="i18n-en">New to Physical?</span> <a id="login-register" href="03.html" class="text-[var(--red)] font-semibold"><span class="i18n-pt">Criar conta</span><span class="i18n-en">Create account</span></a></p>
+  </div>
+</div>
+
+<script id="i18n-js">
+(function(){
+ function setLang(l){
+  var en=(l==='en');
+  document.body.classList.toggle('lang-en',en);
+  document.documentElement.lang=en?'en':'pt-PT';
+  document.querySelectorAll('[data-en-ph]').forEach(function(el){el.setAttribute('placeholder',en?el.getAttribute('data-en-ph'):el.getAttribute('data-pt-ph'));});
+  document.querySelectorAll('[data-en-val]').forEach(function(el){el.value=en?el.getAttribute('data-en-val'):el.getAttribute('data-pt-val');});
+  document.querySelectorAll('[data-en-title]').forEach(function(el){el.setAttribute('title',en?el.getAttribute('data-en-title'):el.getAttribute('data-pt-title'));});
+  document.querySelectorAll('option[data-en]').forEach(function(el){el.textContent=en?el.getAttribute('data-en'):el.getAttribute('data-pt');});
+  try{localStorage.setItem('physical-lang',l);}catch(e){}
+ }
+ window.__setLang=setLang;
+ document.addEventListener('click',function(e){
+  var el=e.target; if(!el||!el.textContent) return;
+  var t=el.textContent.trim();
+  if(t==='EN'||t==='ENGLISH'){setLang('en');}
+  else if(t==='PT'||t.indexOf('PORTUGU')===0){setLang('pt');}
+ },true);
+ var s=null; try{s=localStorage.getItem('physical-lang');}catch(e){}
+ if(s==='en') setLang('en');
+})();
+</script>
+</body></html>

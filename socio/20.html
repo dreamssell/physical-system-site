@@ -1,0 +1,94 @@
+<!DOCTYPE html><html lang="pt-PT"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Physical — DEFINIÇÕES</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"></script>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Oswald:wght@400;500;600;700&family=Montserrat:wght@400;500;600;700&display=swap');
+:root{ --red:#EE0303; --graphite:#262626; --grey:#747474; --line:#D1D1D1; --gold1:#5B4A3A; --gold2:#B99B78; }
+*{ box-sizing:border-box; }
+.font-bebas{ font-family:'Bebas Neue', sans-serif; letter-spacing:0.02em; }
+.font-oswald{ font-family:'Oswald', sans-serif; }
+.font-mont{ font-family:'Montserrat', sans-serif; }
+.glass{ background:rgba(255,255,255,0.05); backdrop-filter:blur(20px); -webkit-backdrop-filter:blur(20px); border:1px solid rgba(255,255,255,0.08); }
+.glass-nav{ background:rgba(10,10,10,0.55); backdrop-filter:blur(24px); -webkit-backdrop-filter:blur(24px); }
+.gold-text{ background:linear-gradient(120deg,var(--gold1),var(--gold2)); -webkit-background-clip:text; background-clip:text; color:transparent; }
+::-webkit-scrollbar{ display:none; }
+html{ background-color:#000000; }
+</style>
+
+<style id="i18n-css">.i18n-en{display:none}.lang-en .i18n-pt{display:none}.lang-en .i18n-en{display:inline}</style>
+</head>
+<body>
+<div class="w-[375px] h-[812px] mx-auto flex flex-col overflow-hidden" style="background:linear-gradient(180deg,#000000 0%,#0E0E0E 100%);">
+  <header class="shrink-0 pt-14 px-5 pb-3">
+    <div class="flex items-center gap-3">
+      <a id="defs-back" href="17.html" class="w-9 h-9 rounded-full glass flex items-center justify-center"><iconify-icon icon="lucide:chevron-left" class="text-white text-xl"></iconify-icon></a>
+      <h1 class="font-bebas text-white text-3xl leading-none tracking-tight"><span class="i18n-pt">DEFINIÇÕES</span><span class="i18n-en">SETTINGS</span></h1>
+    </div>
+  </header>
+  <main class="flex-1 overflow-y-auto px-5 pb-6">
+    <p class="font-oswald text-[11px] tracking-widest text-[var(--grey)] uppercase mt-2 mb-2"><span class="i18n-pt">Idioma</span><span class="i18n-en">Language</span></p>
+    <div class="glass rounded-[20px] p-2 flex gap-2">
+      <span class="flex-1 bg-[var(--red)] text-white font-bebas text-base tracking-widest py-3 rounded-2xl text-center"><span class="i18n-pt">PORTUGUÊS (PT)</span><span class="i18n-en">PORTUGUESE (PT)</span></span>
+      <span class="flex-1 text-white font-bebas text-base tracking-widest py-3 rounded-2xl text-center">ENGLISH</span>
+    </div>
+    <p class="font-oswald text-[11px] tracking-widest text-[var(--grey)] uppercase mt-6 mb-2"><span class="i18n-pt">Notificações</span><span class="i18n-en">Notifications</span></p>
+    <div class="glass rounded-[20px] overflow-hidden">
+      <div class="flex items-center gap-3 px-4 py-3.5 border-b border-white/5"><iconify-icon icon="lucide:calendar-check" class="text-white"></iconify-icon><span class="font-mont text-sm text-white flex-1"><span class="i18n-pt">Lembretes de aulas</span><span class="i18n-en">Class reminders</span></span><span class="w-12 h-7 rounded-full bg-[var(--red)] flex items-center px-1 justify-end"><span class="w-5 h-5 rounded-full bg-white"></span></span></div>
+      <div class="flex items-center gap-3 px-4 py-3.5 border-b border-white/5"><iconify-icon icon="lucide:dumbbell" class="text-white"></iconify-icon><span class="font-mont text-sm text-white flex-1"><span class="i18n-pt">Novo plano de treino</span><span class="i18n-en">New workout plan</span></span><span class="w-12 h-7 rounded-full bg-[var(--red)] flex items-center px-1 justify-end"><span class="w-5 h-5 rounded-full bg-white"></span></span></div>
+      <div class="flex items-center gap-3 px-4 py-3.5 border-b border-white/5"><iconify-icon icon="lucide:message-circle" class="text-white"></iconify-icon><span class="font-mont text-sm text-white flex-1"><span class="i18n-pt">Mensagens do treinador</span><span class="i18n-en">Trainer messages</span></span><span class="w-12 h-7 rounded-full bg-[var(--red)] flex items-center px-1 justify-end"><span class="w-5 h-5 rounded-full bg-white"></span></span></div>
+      <div class="flex items-center gap-3 px-4 py-3.5"><iconify-icon icon="lucide:megaphone" class="text-white"></iconify-icon><span class="font-mont text-sm text-white flex-1"><span class="i18n-pt">Promoções</span><span class="i18n-en">Promotions</span></span><span class="w-12 h-7 rounded-full bg-white/15 flex items-center px-1"><span class="w-5 h-5 rounded-full bg-white"></span></span></div>
+    </div>
+    <p class="font-oswald text-[11px] tracking-widest text-[var(--grey)] uppercase mt-6 mb-2"><span class="i18n-pt">Privacidade</span><span class="i18n-en">Privacy</span></p>
+    <div class="glass rounded-[20px] overflow-hidden">
+      <div class="flex items-center gap-3 px-4 py-3.5 border-b border-white/5"><iconify-icon icon="lucide:fingerprint" class="text-white"></iconify-icon><span class="font-mont text-sm text-white flex-1"><span class="i18n-pt">Entrar com Face ID</span><span class="i18n-en">Sign in with Face ID</span></span><span class="w-12 h-7 rounded-full bg-[var(--red)] flex items-center px-1 justify-end"><span class="w-5 h-5 rounded-full bg-white"></span></span></div>
+      <div class="flex items-center gap-3 px-4 py-3.5"><iconify-icon icon="lucide:shield" class="text-white"></iconify-icon><span class="font-mont text-sm text-white flex-1"><span class="i18n-pt">Gerir dados (RGPD)</span><span class="i18n-en">Manage data (GDPR)</span></span><iconify-icon icon="lucide:chevron-right" class="text-[var(--grey)]"></iconify-icon></div>
+    </div>
+  </main>
+  <footer class="shrink-0 pb-[34px] glass-nav border-t border-white/10 rounded-t-[28px]">
+    <nav class="flex items-stretch justify-around pt-3 px-2">
+      <a id="defs-nav-cartao" href="06.html" class="flex flex-col items-center gap-1 min-w-[44px] min-h-[44px] justify-center">
+        <iconify-icon icon="lucide:credit-card" class="text-[var(--grey)] text-xl"></iconify-icon>
+        <span class="font-oswald text-[10px] tracking-wide text-[var(--grey)] uppercase"><span class="i18n-pt">Cartão</span><span class="i18n-en">Card</span></span></a>
+      <a id="defs-nav-aulas" href="07.html" class="flex flex-col items-center gap-1 min-w-[44px] min-h-[44px] justify-center">
+        <iconify-icon icon="lucide:calendar" class="text-[var(--grey)] text-xl"></iconify-icon>
+        <span class="font-oswald text-[10px] tracking-wide text-[var(--grey)] uppercase"><span class="i18n-pt">Aulas</span><span class="i18n-en">Classes</span></span></a>
+      <a id="defs-nav-treino" href="10.html" class="flex flex-col items-center gap-1 min-w-[44px] min-h-[44px] justify-center">
+        <iconify-icon icon="lucide:dumbbell" class="text-[var(--grey)] text-xl"></iconify-icon>
+        <span class="font-oswald text-[10px] tracking-wide text-[var(--grey)] uppercase"><span class="i18n-pt">Treino</span><span class="i18n-en">Workout</span></span></a>
+      <a id="defs-nav-chat" href="15.html" class="flex flex-col items-center gap-1 min-w-[44px] min-h-[44px] justify-center">
+        <iconify-icon icon="lucide:message-circle" class="text-[var(--grey)] text-xl"></iconify-icon>
+        <span class="font-oswald text-[10px] tracking-wide text-[var(--grey)] uppercase">Chat</span></a>
+      <a id="defs-nav-perfil" href="17.html" class="flex flex-col items-center gap-1 min-w-[44px] min-h-[44px] justify-center">
+        <span class="w-10 h-10 rounded-full bg-[var(--red)]/15 flex items-center justify-center"><iconify-icon icon="lucide:user" class="text-[var(--red)] text-lg"></iconify-icon></span>
+        <span class="font-oswald text-[10px] tracking-wide text-[var(--red)] uppercase"><span class="i18n-pt">Perfil</span><span class="i18n-en">Profile</span></span></a>
+    </nav>
+  </footer>
+</div>
+
+<script id="i18n-js">
+(function(){
+ function setLang(l){
+  var en=(l==='en');
+  document.body.classList.toggle('lang-en',en);
+  document.documentElement.lang=en?'en':'pt-PT';
+  document.querySelectorAll('[data-en-ph]').forEach(function(el){el.setAttribute('placeholder',en?el.getAttribute('data-en-ph'):el.getAttribute('data-pt-ph'));});
+  document.querySelectorAll('[data-en-val]').forEach(function(el){el.value=en?el.getAttribute('data-en-val'):el.getAttribute('data-pt-val');});
+  document.querySelectorAll('[data-en-title]').forEach(function(el){el.setAttribute('title',en?el.getAttribute('data-en-title'):el.getAttribute('data-pt-title'));});
+  document.querySelectorAll('option[data-en]').forEach(function(el){el.textContent=en?el.getAttribute('data-en'):el.getAttribute('data-pt');});
+  try{localStorage.setItem('physical-lang',l);}catch(e){}
+ }
+ window.__setLang=setLang;
+ document.addEventListener('click',function(e){
+  var el=e.target; if(!el||!el.textContent) return;
+  var t=el.textContent.trim();
+  if(t==='EN'||t==='ENGLISH'){setLang('en');}
+  else if(t==='PT'||t.indexOf('PORTUGU')===0){setLang('pt');}
+ },true);
+ var s=null; try{s=localStorage.getItem('physical-lang');}catch(e){}
+ if(s==='en') setLang('en');
+})();
+</script>
+</body></html>

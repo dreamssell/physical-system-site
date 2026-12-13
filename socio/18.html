@@ -1,0 +1,147 @@
+<!DOCTYPE html><html lang="pt-PT"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Physical — PAGAMENTOS</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"></script>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Oswald:wght@400;500;600;700&family=Montserrat:wght@400;500;600;700&display=swap');
+:root{ --red:#EE0303; --graphite:#262626; --grey:#747474; --line:#D1D1D1; --gold1:#5B4A3A; --gold2:#B99B78; }
+*{ box-sizing:border-box; }
+.font-bebas{ font-family:'Bebas Neue', sans-serif; letter-spacing:0.02em; }
+.font-oswald{ font-family:'Oswald', sans-serif; }
+.font-mont{ font-family:'Montserrat', sans-serif; }
+.glass{ background:rgba(255,255,255,0.05); backdrop-filter:blur(20px); -webkit-backdrop-filter:blur(20px); border:1px solid rgba(255,255,255,0.08); }
+.glass-nav{ background:rgba(10,10,10,0.55); backdrop-filter:blur(24px); -webkit-backdrop-filter:blur(24px); }
+.gold-text{ background:linear-gradient(120deg,var(--gold1),var(--gold2)); -webkit-background-clip:text; background-clip:text; color:transparent; }
+::-webkit-scrollbar{ display:none; }
+html{ background-color:#000000; }
+</style>
+
+<style id="i18n-css">.i18n-en{display:none}.lang-en .i18n-pt{display:none}.lang-en .i18n-en{display:inline}</style>
+
+<style id="pm-css">
+.pm-overlay{position:fixed;inset:0;z-index:140;display:none;align-items:flex-end;justify-content:center;font-family:'Montserrat',sans-serif;}
+.pm-overlay.pm-open{display:flex;}
+.pm-overlay::before{content:"";position:absolute;inset:0;background:rgba(0,0,0,.62);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);}
+.pm-sheet{position:relative;width:100%;max-width:375px;max-height:88%;overflow-y:auto;background:#0E0E0E;border:1px solid rgba(255,255,255,.1);border-top:3px solid var(--red);border-radius:26px 26px 0 0;padding:20px 20px 30px;box-shadow:0 -20px 60px rgba(0,0,0,.6);animation:pm-up .3s cubic-bezier(.2,.9,.25,1);}
+@keyframes pm-up{from{transform:translateY(18px);opacity:.3}to{transform:translateY(0);opacity:1}}
+.pm-grip{display:block;width:40px;height:4px;border-radius:2px;background:rgba(255,255,255,.18);margin:-6px auto 14px;}
+.pm-close{position:absolute;top:14px;right:14px;width:32px;height:32px;display:flex;align-items:center;justify-content:center;color:var(--grey);background:transparent;border:none;cursor:pointer;}
+.pm-ttl{font-family:'Bebas Neue',sans-serif;letter-spacing:.02em;color:#fff;font-size:30px;line-height:1;padding-right:30px;}
+.pm-sub{font-size:13px;color:var(--grey);margin-top:9px;line-height:1.5;}
+.pm-opt{display:flex;align-items:center;gap:14px;width:100%;padding:15px 16px;margin-top:10px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08);color:#fff;font-size:14px;text-align:left;cursor:pointer;text-decoration:none;clip-path:polygon(11px 0,100% 0,100% calc(100% - 11px),calc(100% - 11px) 100%,0 100%,0 11px);}
+.pm-opt:hover{background:rgba(255,255,255,.09);}
+.pm-opt>iconify-icon{font-size:22px;flex:none;}
+.pm-lbl{display:flex;flex-direction:column;gap:2px;}
+.pm-cap{font-size:11px;color:var(--grey);}
+.pm-btn{display:block;width:100%;text-align:center;padding:15px;margin-top:12px;font-family:'Bebas Neue',sans-serif;letter-spacing:.06em;font-size:19px;cursor:pointer;border:none;text-decoration:none;clip-path:polygon(11px 0,100% 0,100% calc(100% - 11px),calc(100% - 11px) 100%,0 100%,0 11px);}
+.pm-btn-red{background:var(--red);color:#fff;}
+.pm-btn-ghost{background:transparent;border:1px solid rgba(255,255,255,.22);color:#fff;clip-path:none;border-radius:999px;}
+.pm-pane{display:none;}
+.pm-pane.pm-on{display:block;}
+.pm-ctr{text-align:center;}
+.pm-ok{width:64px;height:64px;border-radius:50%;background:rgba(19,131,43,.16);display:flex;align-items:center;justify-content:center;margin:4px auto 2px;}
+.pm-ok>iconify-icon{font-size:32px;color:#13832B;}
+.pm-warn{width:60px;height:60px;border-radius:50%;background:rgba(238,3,3,.14);display:flex;align-items:center;justify-content:center;margin:2px 0 4px;}
+.pm-warn>iconify-icon{font-size:28px;color:var(--red);}
+.pm-neu>iconify-icon{color:var(--grey);}
+.pm-neu{background:rgba(255,255,255,.07);}
+.pm-row{display:flex;align-items:center;gap:12px;padding:13px 14px;margin-top:12px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);border-radius:14px;font-size:13px;color:#fff;}
+.pm-linkbox{display:flex;align-items:center;gap:10px;background:#000;border:1px solid rgba(255,255,255,.12);padding:12px 14px;margin-top:14px;font-family:'Oswald',sans-serif;font-size:13px;color:#fff;clip-path:polygon(11px 0,100% 0,100% calc(100% - 11px),calc(100% - 11px) 100%,0 100%,0 11px);}
+.pm-linkbox button{margin-left:auto;background:var(--red);color:#fff;border:none;font-family:'Bebas Neue',sans-serif;letter-spacing:.05em;font-size:13px;padding:6px 12px;cursor:pointer;border-radius:8px;}
+.pm-share{display:flex;gap:10px;margin-top:14px;}
+.pm-share button{flex:1;display:flex;flex-direction:column;align-items:center;gap:6px;padding:12px 0;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08);color:#fff;font-size:11px;cursor:pointer;border-radius:14px;}
+.pm-share iconify-icon{font-size:22px;}
+.pm-spin{width:30px;height:30px;border:3px solid rgba(255,255,255,.14);border-top-color:var(--red);border-radius:50%;margin:4px auto 2px;animation:pm-rot .8s linear infinite;}
+@keyframes pm-rot{to{transform:rotate(360deg)}}
+</style>
+</head>
+<body>
+<div class="w-[375px] h-[812px] mx-auto flex flex-col overflow-hidden" style="background:linear-gradient(180deg,#000000 0%,#0E0E0E 100%);">
+  <header class="shrink-0 pt-14 px-5 pb-3">
+    <div class="flex items-center gap-3">
+      <a id="pag-back" href="17.html" class="w-9 h-9 rounded-full glass flex items-center justify-center"><iconify-icon icon="lucide:chevron-left" class="text-white text-xl"></iconify-icon></a>
+      <h1 class="font-bebas text-white text-3xl leading-none tracking-tight"><span class="i18n-pt">PAGAMENTOS</span><span class="i18n-en">PAYMENTS</span></h1>
+    </div>
+  </header>
+  <main class="flex-1 overflow-y-auto px-5 pb-6">
+    <div class="rounded-[24px] p-5 mt-2 bg-white">
+      <span class="font-bebas text-[var(--red)] text-xs tracking-[0.2em]"><span class="i18n-pt">PRÓXIMA COBRANÇA</span><span class="i18n-en">NEXT CHARGE</span></span>
+      <div class="flex items-end justify-between mt-2"><p class="font-bebas text-black text-5xl leading-none">39,90€</p><p class="font-mont text-[11px] text-[var(--grey)]">01 Dez</p></div>
+      <div class="flex items-center gap-2 mt-4 border-t border-black/10 pt-3"><iconify-icon icon="lucide:smartphone" class="text-black"></iconify-icon><span class="font-mont text-sm text-black"><span class="i18n-pt">MB WAY · 912 ••• 678</span><span class="i18n-en">MB WAY · 912 ••• 678</span></span><a id="pag-editar" href="#" data-pm-open="pm-pay" class="ml-auto font-bebas text-[var(--red)] text-sm tracking-widest"><span class="i18n-pt">ALTERAR</span><span class="i18n-en">CHANGE</span></a></div>
+    </div>
+    <p class="font-oswald text-[11px] tracking-widest text-white uppercase mt-5 mb-3"><span class="i18n-pt">Histórico</span><span class="i18n-en">History</span></p>
+    <div class="glass rounded-[20px] overflow-hidden">
+      <div class="flex items-center gap-3 px-4 py-3.5 border-b border-white/5"><iconify-icon icon="lucide:file-text" class="text-[var(--grey)]"></iconify-icon><div class="flex-1"><p class="font-mont text-sm text-white"><span class="i18n-pt">Novembro 2025</span><span class="i18n-en">November 2025</span></p><p class="font-mont text-[10px] text-[var(--grey)]"><span class="i18n-pt">Plano Total · MB WAY</span><span class="i18n-en">Total plan · MB WAY</span></p></div><span class="font-bebas text-white text-lg mr-2">39,90€</span><span class="bg-[#13832B] text-white font-mont font-bold text-[10px] tracking-widest uppercase px-2.5 py-1.5 rounded-full"><span class="i18n-pt">PAGO</span><span class="i18n-en">PAID</span></span></div>
+      <div class="flex items-center gap-3 px-4 py-3.5 border-b border-white/5"><iconify-icon icon="lucide:file-text" class="text-[var(--grey)]"></iconify-icon><div class="flex-1"><p class="font-mont text-sm text-white"><span class="i18n-pt">Outubro 2025</span><span class="i18n-en">October 2025</span></p><p class="font-mont text-[10px] text-[var(--grey)]"><span class="i18n-pt">Plano Total · MB WAY</span><span class="i18n-en">Total plan · MB WAY</span></p></div><span class="font-bebas text-white text-lg mr-2">39,90€</span><span class="bg-[#13832B] text-white font-mont font-bold text-[10px] tracking-widest uppercase px-2.5 py-1.5 rounded-full"><span class="i18n-pt">PAGO</span><span class="i18n-en">PAID</span></span></div>
+      <div class="flex items-center gap-3 px-4 py-3.5 border-b border-white/5"><iconify-icon icon="lucide:file-text" class="text-[var(--grey)]"></iconify-icon><div class="flex-1"><p class="font-mont text-sm text-white"><span class="i18n-pt">Setembro 2025</span><span class="i18n-en">September 2025</span></p><p class="font-mont text-[10px] text-[var(--grey)]"><span class="i18n-pt">Plano Total · MB WAY</span><span class="i18n-en">Total plan · MB WAY</span></p></div><span class="font-bebas text-white text-lg mr-2">39,90€</span><span class="bg-[#13832B] text-white font-mont font-bold text-[10px] tracking-widest uppercase px-2.5 py-1.5 rounded-full"><span class="i18n-pt">PAGO</span><span class="i18n-en">PAID</span></span></div>
+      <div class="flex items-center gap-3 px-4 py-3.5 border-b border-white/5"><iconify-icon icon="lucide:file-text" class="text-[var(--grey)]"></iconify-icon><div class="flex-1"><p class="font-mont text-sm text-white"><span class="i18n-pt">Agosto 2025</span><span class="i18n-en">August 2025</span></p><p class="font-mont text-[10px] text-[var(--grey)]"><span class="i18n-pt">Plano Total · MB WAY</span><span class="i18n-en">Total plan · MB WAY</span></p></div><span class="font-bebas text-white text-lg mr-2">39,90€</span><span class="bg-[#13832B] text-white font-mont font-bold text-[10px] tracking-widest uppercase px-2.5 py-1.5 rounded-full"><span class="i18n-pt">PAGO</span><span class="i18n-en">PAID</span></span></div>
+    </div>
+    <a id="pag-todas" href="#" data-pm-open="pm-invoices" class="block text-center font-mont text-xs text-[var(--grey)] underline mt-4"><span class="i18n-pt">Descarregar todas as faturas</span><span class="i18n-en">Download all invoices</span></a>
+  </main>
+  <footer class="shrink-0 pb-[34px] glass-nav border-t border-white/10 rounded-t-[28px]">
+    <nav class="flex items-stretch justify-around pt-3 px-2">
+      <a id="pag-nav-cartao" href="06.html" class="flex flex-col items-center gap-1 min-w-[44px] min-h-[44px] justify-center">
+        <iconify-icon icon="lucide:credit-card" class="text-[var(--grey)] text-xl"></iconify-icon>
+        <span class="font-oswald text-[10px] tracking-wide text-[var(--grey)] uppercase"><span class="i18n-pt">Cartão</span><span class="i18n-en">Card</span></span></a>
+      <a id="pag-nav-aulas" href="07.html" class="flex flex-col items-center gap-1 min-w-[44px] min-h-[44px] justify-center">
+        <iconify-icon icon="lucide:calendar" class="text-[var(--grey)] text-xl"></iconify-icon>
+        <span class="font-oswald text-[10px] tracking-wide text-[var(--grey)] uppercase"><span class="i18n-pt">Aulas</span><span class="i18n-en">Classes</span></span></a>
+      <a id="pag-nav-treino" href="10.html" class="flex flex-col items-center gap-1 min-w-[44px] min-h-[44px] justify-center">
+        <iconify-icon icon="lucide:dumbbell" class="text-[var(--grey)] text-xl"></iconify-icon>
+        <span class="font-oswald text-[10px] tracking-wide text-[var(--grey)] uppercase"><span class="i18n-pt">Treino</span><span class="i18n-en">Workout</span></span></a>
+      <a id="pag-nav-chat" href="15.html" class="flex flex-col items-center gap-1 min-w-[44px] min-h-[44px] justify-center">
+        <iconify-icon icon="lucide:message-circle" class="text-[var(--grey)] text-xl"></iconify-icon>
+        <span class="font-oswald text-[10px] tracking-wide text-[var(--grey)] uppercase">Chat</span></a>
+      <a id="pag-nav-perfil" href="17.html" class="flex flex-col items-center gap-1 min-w-[44px] min-h-[44px] justify-center">
+        <span class="w-10 h-10 rounded-full bg-[var(--red)]/15 flex items-center justify-center"><iconify-icon icon="lucide:user" class="text-[var(--red)] text-lg"></iconify-icon></span>
+        <span class="font-oswald text-[10px] tracking-wide text-[var(--red)] uppercase"><span class="i18n-pt">Perfil</span><span class="i18n-en">Profile</span></span></a>
+    </nav>
+  </footer>
+</div>
+
+<script id="i18n-js">
+(function(){
+ function setLang(l){
+  var en=(l==='en');
+  document.body.classList.toggle('lang-en',en);
+  document.documentElement.lang=en?'en':'pt-PT';
+  document.querySelectorAll('[data-en-ph]').forEach(function(el){el.setAttribute('placeholder',en?el.getAttribute('data-en-ph'):el.getAttribute('data-pt-ph'));});
+  document.querySelectorAll('[data-en-val]').forEach(function(el){el.value=en?el.getAttribute('data-en-val'):el.getAttribute('data-pt-val');});
+  document.querySelectorAll('[data-en-title]').forEach(function(el){el.setAttribute('title',en?el.getAttribute('data-en-title'):el.getAttribute('data-pt-title'));});
+  document.querySelectorAll('option[data-en]').forEach(function(el){el.textContent=en?el.getAttribute('data-en'):el.getAttribute('data-pt');});
+  try{localStorage.setItem('physical-lang',l);}catch(e){}
+ }
+ window.__setLang=setLang;
+ document.addEventListener('click',function(e){
+  var el=e.target; if(!el||!el.textContent) return;
+  var t=el.textContent.trim();
+  if(t==='EN'||t==='ENGLISH'){setLang('en');}
+  else if(t==='PT'||t.indexOf('PORTUGU')===0){setLang('pt');}
+ },true);
+ var s=null; try{s=localStorage.getItem('physical-lang');}catch(e){}
+ if(s==='en') setLang('en');
+})();
+</script>
+<div class="pm-overlay" id="pm-pay" role="dialog" aria-modal="true"><div class="pm-sheet"><button class="pm-close" data-pm-close aria-label="Fechar"><iconify-icon icon="lucide:x" style="font-size:22px"></iconify-icon></button><span class="pm-grip"></span><div class="pm-pane pm-on" data-pm-pane="1"><p class="pm-ttl"><span class="i18n-pt">MÉTODO DE PAGAMENTO</span><span class="i18n-en">PAYMENT METHOD</span></p><div class="pm-row"><iconify-icon icon="lucide:smartphone" style="font-size:20px"></iconify-icon><span>MB WAY · 912 ••• 678</span><span style="margin-left:auto;color:#13832B"><iconify-icon icon="lucide:check" style="font-size:18px"></iconify-icon> <span class="i18n-pt">Atual</span><span class="i18n-en">Current</span></span></div><button class="pm-opt" data-pm-step="2"><iconify-icon icon="lucide:credit-card"></iconify-icon><span class="pm-lbl"><span><span class="i18n-pt">Adicionar cartão</span><span class="i18n-en">Add card</span></span></span></button><button class="pm-opt" data-pm-step="2"><iconify-icon icon="lucide:smartphone"></iconify-icon><span class="pm-lbl"><span><span class="i18n-pt">Outro MB WAY</span><span class="i18n-en">Another MB WAY</span></span></span></button><button class="pm-opt" data-pm-step="2"><iconify-icon icon="lucide:building-2"></iconify-icon><span class="pm-lbl"><span><span class="i18n-pt">Débito direto SEPA</span><span class="i18n-en">SEPA direct debit</span></span></span></button></div><div class="pm-pane" data-pm-pane="2"><div class="pm-ctr"><div class="pm-ok"><iconify-icon icon="lucide:check"></iconify-icon></div><p class="pm-ttl" style="margin-top:10px"><span class="i18n-pt">MÉTODO ATUALIZADO</span><span class="i18n-en">METHOD UPDATED</span></p><p class="pm-sub"><span class="i18n-pt">As próximas cobranças usam o novo método.</span><span class="i18n-en">Future charges will use the new method.</span></p></div><button class="pm-btn pm-btn-red" data-pm-close><span class="i18n-pt">CONCLUÍDO</span><span class="i18n-en">DONE</span></button></div></div></div>
+<div class="pm-overlay" id="pm-invoices" role="dialog" aria-modal="true"><div class="pm-sheet"><button class="pm-close" data-pm-close aria-label="Fechar"><iconify-icon icon="lucide:x" style="font-size:22px"></iconify-icon></button><span class="pm-grip"></span><div class="pm-pane pm-on" data-pm-pane="1"><p class="pm-ttl"><span class="i18n-pt">DESCARREGAR FATURAS</span><span class="i18n-en">DOWNLOAD INVOICES</span></p><p class="pm-sub"><span class="i18n-pt">Juntamos todas as tuas faturas num único ZIP (PDF).</span><span class="i18n-en">We bundle all your invoices into a single ZIP (PDF).</span></p><button class="pm-btn pm-btn-red" data-pm-step="2"><span class="i18n-pt">DESCARREGAR ZIP</span><span class="i18n-en">DOWNLOAD ZIP</span></button></div><div class="pm-pane" data-pm-pane="2"><div class="pm-ctr"><div class="pm-ok"><iconify-icon icon="lucide:download"></iconify-icon></div><p class="pm-ttl" style="margin-top:10px"><span class="i18n-pt">DOWNLOAD INICIADO</span><span class="i18n-en">DOWNLOAD STARTED</span></p><p class="pm-sub"><span class="i18n-pt">12 faturas · PDF. Vais recebê-las também por email.</span><span class="i18n-en">12 invoices · PDF. You will also get them by email.</span></p></div><button class="pm-btn pm-btn-red" data-pm-close><span class="i18n-pt">CONCLUÍDO</span><span class="i18n-en">DONE</span></button></div></div></div>
+<script id="pm-js">
+(function(){
+ if(window.__pmInit)return; window.__pmInit=1;
+ function reset(m){var ps=m.querySelectorAll('.pm-pane');ps.forEach(function(p,i){p.classList.toggle('pm-on',i===0);});}
+ function open(id){var m=document.getElementById(id);if(!m)return;reset(m);m.classList.add('pm-open');}
+ function closeAll(){document.querySelectorAll('.pm-overlay.pm-open').forEach(function(o){o.classList.remove('pm-open');});}
+ document.addEventListener('click',function(e){
+  var o=e.target.closest&&e.target.closest('[data-pm-open]');
+  if(o){e.preventDefault();open(o.getAttribute('data-pm-open'));return;}
+  var st=e.target.closest&&e.target.closest('[data-pm-step]');
+  if(st){e.preventDefault();var tg=st.getAttribute('data-pm-step');var sh=st.closest('.pm-sheet');if(sh){sh.querySelectorAll('.pm-pane').forEach(function(p){p.classList.toggle('pm-on',p.getAttribute('data-pm-pane')===tg);});}return;}
+  var c=e.target.closest&&e.target.closest('[data-pm-close]');
+  if(c){e.preventDefault();closeAll();return;}
+  if(e.target.classList&&e.target.classList.contains('pm-overlay')){closeAll();}
+ });
+ document.addEventListener('keydown',function(e){if(e.key==='Escape')closeAll();});
+})();
+</script>
+</body></html>

@@ -1,0 +1,69 @@
+<!DOCTYPE html><html lang="pt-PT"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Physical — Reserva confirmada</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"></script>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Oswald:wght@400;500;600;700&family=Montserrat:wght@400;500;600;700&display=swap');
+:root{ --red:#EE0303; --graphite:#262626; --grey:#747474; --line:#D1D1D1; --gold1:#5B4A3A; --gold2:#B99B78; --green:#13832B; }
+*{ box-sizing:border-box; }
+.font-bebas{ font-family:'Bebas Neue', sans-serif; letter-spacing:0.02em; }
+.font-oswald{ font-family:'Oswald', sans-serif; }
+.font-mont{ font-family:'Montserrat', sans-serif; }
+.glass{ background:rgba(255,255,255,0.05); backdrop-filter:blur(20px); -webkit-backdrop-filter:blur(20px); border:1px solid rgba(255,255,255,0.08); }
+.gold-text{ background:linear-gradient(120deg,var(--gold1),var(--gold2)); -webkit-background-clip:text; background-clip:text; color:transparent; }
+.ring-glow{ box-shadow:0 0 0 10px rgba(19,131,43,0.12), 0 0 60px rgba(19,131,43,0.25); }
+::-webkit-scrollbar{ display:none; }
+html{ background-color:#000000; }
+</style>
+
+<style id="i18n-css">.i18n-en{display:none}.lang-en .i18n-pt{display:none}.lang-en .i18n-en{display:inline}</style>
+</head>
+<body>
+<div class="w-[375px] h-[812px] mx-auto flex flex-col overflow-hidden" style="background:linear-gradient(180deg,#000000 0%,#0E0E0E 100%);">
+  <div class="flex items-center justify-between pt-6 px-6">
+    <a id="succ-close" href="07.html" class="w-9 h-9 rounded-full glass flex items-center justify-center"><iconify-icon icon="lucide:x" class="text-white"></iconify-icon></a>
+    <div class="flex items-center font-oswald text-[11px] tracking-widest text-white glass rounded-full px-3 py-1.5"><span class="text-white">PT</span><span class="text-[var(--grey)] mx-1">|</span><span class="text-[var(--grey)]">EN</span></div>
+  </div>
+  <div class="flex-1 flex flex-col justify-center items-center px-6 text-center">
+    <div class="w-24 h-24 rounded-full flex items-center justify-center ring-glow" style="background:var(--green);"><iconify-icon icon="lucide:check" class="text-white" style="font-size:52px;"></iconify-icon></div>
+    <h1 class="font-bebas text-white text-5xl leading-none mt-8"><span class="i18n-pt">RESERVA</span><span class="i18n-en">BOOKING</span><br><span class="i18n-pt">CONFIRMADA</span><span class="i18n-en">CONFIRMED</span></h1>
+    <p class="font-mont text-sm text-[var(--line)] mt-3 max-w-[280px]"><span class="i18n-pt">O teu lugar está garantido. Enviámos os detalhes para a tua app.</span><span class="i18n-en">Your spot is secured. We&#x27;ve sent the details to your app.</span></p>
+
+    <div class="glass rounded-[20px] p-5 mt-8 w-full text-left">
+      <div class="flex items-center justify-between"><span class="font-oswald text-[10px] tracking-widest text-[var(--red)] uppercase"><span class="i18n-pt">HOJE · 18:30</span><span class="i18n-en">TODAY · 18:30</span></span><span class="text-white font-mont font-bold text-[10px] tracking-widest uppercase px-2.5 py-1.5 rounded-full" style="background:var(--green);"><span class="i18n-pt">CONFIRMADA</span><span class="i18n-en">CONFIRMED</span></span></div>
+      <div class="flex items-center gap-4 mt-2"><p class="font-bebas text-white text-2xl leading-none">18:30</p><div class="w-px h-9 bg-white/10"></div><div><p class="font-bebas text-white text-xl leading-none">HIIT</p><p class="font-mont text-[11px] text-[var(--grey)] mt-0.5">Box · Miguel · Aveiro</p></div></div>
+      <div class="flex items-center gap-2 mt-3 pt-3 border-t border-white/10"><iconify-icon icon="lucide:info" class="text-[var(--grey)] text-sm"></iconify-icon><span class="font-mont text-[11px] text-[var(--grey)]"><span class="i18n-pt">Chega 10 min antes com o cartão de acesso.</span><span class="i18n-en">Arrive 10 min early with your access card.</span></span></div>
+    </div>
+  </div>
+  <div class="shrink-0 px-6 pb-10 space-y-3">
+    <a id="succ-cal" href="#" class="glass rounded-full w-full py-3.5 flex items-center justify-center gap-2"><iconify-icon icon="lucide:calendar-plus" class="text-white"></iconify-icon><span class="font-bebas text-white text-base tracking-widest"><span class="i18n-pt">ADICIONAR AO CALENDÁRIO</span><span class="i18n-en">ADD TO CALENDAR</span></span></a>
+    <a id="succ-reservas" href="09.html" class="rounded-full w-full bg-[var(--red)] py-4 flex items-center justify-center"><span class="font-bebas text-white text-xl tracking-widest"><span class="i18n-pt">VER AS MINHAS RESERVAS</span><span class="i18n-en">VIEW MY BOOKINGS</span></span></a>
+  </div>
+</div>
+
+<script id="i18n-js">
+(function(){
+ function setLang(l){
+  var en=(l==='en');
+  document.body.classList.toggle('lang-en',en);
+  document.documentElement.lang=en?'en':'pt-PT';
+  document.querySelectorAll('[data-en-ph]').forEach(function(el){el.setAttribute('placeholder',en?el.getAttribute('data-en-ph'):el.getAttribute('data-pt-ph'));});
+  document.querySelectorAll('[data-en-val]').forEach(function(el){el.value=en?el.getAttribute('data-en-val'):el.getAttribute('data-pt-val');});
+  document.querySelectorAll('[data-en-title]').forEach(function(el){el.setAttribute('title',en?el.getAttribute('data-en-title'):el.getAttribute('data-pt-title'));});
+  document.querySelectorAll('option[data-en]').forEach(function(el){el.textContent=en?el.getAttribute('data-en'):el.getAttribute('data-pt');});
+  try{localStorage.setItem('physical-lang',l);}catch(e){}
+ }
+ window.__setLang=setLang;
+ document.addEventListener('click',function(e){
+  var el=e.target; if(!el||!el.textContent) return;
+  var t=el.textContent.trim();
+  if(t==='EN'||t==='ENGLISH'){setLang('en');}
+  else if(t==='PT'||t.indexOf('PORTUGU')===0){setLang('pt');}
+ },true);
+ var s=null; try{s=localStorage.getItem('physical-lang');}catch(e){}
+ if(s==='en') setLang('en');
+})();
+</script>
+</body></html>

@@ -1,0 +1,89 @@
+<!DOCTYPE html><html lang="pt-PT"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Physical — Reservas (vazio)</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"></script>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Oswald:wght@400;500;600;700&family=Montserrat:wght@400;500;600;700&display=swap');
+:root{ --red:#EE0303; --graphite:#262626; --grey:#747474; --line:#D1D1D1; --gold1:#5B4A3A; --gold2:#B99B78; }
+*{ box-sizing:border-box; }
+.font-bebas{ font-family:'Bebas Neue', sans-serif; letter-spacing:0.02em; }
+.font-oswald{ font-family:'Oswald', sans-serif; }
+.font-mont{ font-family:'Montserrat', sans-serif; }
+.glass{ background:rgba(255,255,255,0.05); backdrop-filter:blur(20px); -webkit-backdrop-filter:blur(20px); border:1px solid rgba(255,255,255,0.08); }
+.glass-nav{ background:rgba(10,10,10,0.55); backdrop-filter:blur(24px); -webkit-backdrop-filter:blur(24px); }
+::-webkit-scrollbar{ display:none; }
+html{ background-color:#000000; }
+</style>
+
+<style id="i18n-css">.i18n-en{display:none}.lang-en .i18n-pt{display:none}.lang-en .i18n-en{display:inline}</style>
+</head>
+<body>
+<div class="w-[375px] h-[812px] mx-auto flex flex-col overflow-hidden" style="background:linear-gradient(180deg,#000000 0%,#0E0E0E 100%);">
+  <header class="shrink-0 pt-14 px-5 pb-3">
+    <div class="flex items-center justify-between">
+      <div class="flex items-center gap-2"><span class="font-bebas text-white text-2xl leading-none">PHYSICAL</span><span class="w-2.5 h-2.5 bg-[var(--red)] inline-block rounded-full"></span></div>
+      <div class="flex items-center gap-3">
+        <div class="flex items-center font-oswald text-[11px] tracking-widest text-white glass rounded-full px-3 py-1.5"><span class="text-white">PT</span><span class="text-[var(--grey)] mx-1">|</span><span class="text-[var(--grey)]">EN</span></div>
+        <a id="reservas-avatar" href="17.html" class="w-9 h-9 rounded-full glass flex items-center justify-center"><span class="font-oswald text-xs text-white">RS</span></a>
+      </div>
+    </div>
+    <h1 class="font-bebas text-white text-4xl leading-none mt-4 tracking-tight"><span class="i18n-pt">RESERVAS</span><span class="i18n-en">BOOKINGS</span></h1>
+    <p class="font-oswald text-[11px] tracking-[0.25em] text-[var(--grey)] uppercase mt-1"><span class="i18n-pt">AS MINHAS</span><span class="i18n-en">MY</span></p>
+  </header>
+  <main class="flex-1 overflow-y-auto px-5 pb-6 flex flex-col">
+    <div class="flex gap-2 mt-2 mb-4"><span class="bg-[var(--red)] text-white font-bebas text-sm tracking-wide px-4 py-2 rounded-full"><span class="i18n-pt">PRÓXIMAS</span><span class="i18n-en">UPCOMING</span></span><span class="glass text-white font-bebas text-sm tracking-wide px-4 py-2 rounded-full"><span class="i18n-pt">HISTÓRICO</span><span class="i18n-en">HISTORY</span></span></div>
+    <div class="flex-1 flex flex-col items-center justify-center text-center px-4">
+      <div class="w-20 h-20 rounded-full glass flex items-center justify-center mb-5"><iconify-icon icon="lucide:calendar-x" class="text-[var(--grey)]" style="font-size:38px;"></iconify-icon></div>
+      <h2 class="font-bebas text-white text-3xl leading-none"><span class="i18n-pt">SEM RESERVAS</span><span class="i18n-en">NO BOOKINGS</span></h2>
+      <p class="font-mont text-sm text-[var(--line)] mt-3 max-w-[260px]"><span class="i18n-pt">Ainda não reservaste nenhuma aula. Explora o horário e garante o teu lugar.</span><span class="i18n-en">You haven&#x27;t booked a class yet. Browse the schedule and grab your spot.</span></p>
+      <a id="empty-cta" href="07.html" class="rounded-full bg-[var(--red)] px-8 py-3.5 flex items-center justify-center gap-2 mt-7"><iconify-icon icon="lucide:calendar-plus" class="text-white"></iconify-icon><span class="font-bebas text-white text-lg tracking-widest"><span class="i18n-pt">EXPLORAR AULAS</span><span class="i18n-en">BROWSE CLASSES</span></span></a>
+      <a id="empty-link" href="10.html" class="font-mont text-xs text-[var(--grey)] underline mt-4"><span class="i18n-pt">Ou vê o teu plano de treino</span><span class="i18n-en">Or check your workout plan</span></a>
+    </div>
+  </main>
+  <footer class="shrink-0 pb-[34px] glass-nav border-t border-white/10 rounded-t-[28px]">
+    <nav class="flex items-stretch justify-around pt-3 px-2">
+      <a id="reservas-nav-cartao" href="06.html" class="flex flex-col items-center gap-1 min-w-[44px] min-h-[44px] justify-center">
+        <iconify-icon icon="lucide:credit-card" class="text-[var(--grey)] text-xl"></iconify-icon>
+        <span class="font-oswald text-[10px] tracking-wide text-[var(--grey)] uppercase"><span class="i18n-pt">Cartão</span><span class="i18n-en">Card</span></span></a>
+      <a id="reservas-nav-aulas" href="07.html" class="flex flex-col items-center gap-1 min-w-[44px] min-h-[44px] justify-center">
+        <span class="w-10 h-10 rounded-full bg-[var(--red)]/15 flex items-center justify-center"><iconify-icon icon="lucide:calendar" class="text-[var(--red)] text-lg"></iconify-icon></span>
+        <span class="font-oswald text-[10px] tracking-wide text-[var(--red)] uppercase"><span class="i18n-pt">Aulas</span><span class="i18n-en">Classes</span></span></a>
+      <a id="reservas-nav-treino" href="10.html" class="flex flex-col items-center gap-1 min-w-[44px] min-h-[44px] justify-center">
+        <iconify-icon icon="lucide:dumbbell" class="text-[var(--grey)] text-xl"></iconify-icon>
+        <span class="font-oswald text-[10px] tracking-wide text-[var(--grey)] uppercase"><span class="i18n-pt">Treino</span><span class="i18n-en">Workout</span></span></a>
+      <a id="reservas-nav-chat" href="15.html" class="flex flex-col items-center gap-1 min-w-[44px] min-h-[44px] justify-center">
+        <iconify-icon icon="lucide:message-circle" class="text-[var(--grey)] text-xl"></iconify-icon>
+        <span class="font-oswald text-[10px] tracking-wide text-[var(--grey)] uppercase">Chat</span></a>
+      <a id="reservas-nav-perfil" href="17.html" class="flex flex-col items-center gap-1 min-w-[44px] min-h-[44px] justify-center">
+        <iconify-icon icon="lucide:user" class="text-[var(--grey)] text-xl"></iconify-icon>
+        <span class="font-oswald text-[10px] tracking-wide text-[var(--grey)] uppercase"><span class="i18n-pt">Perfil</span><span class="i18n-en">Profile</span></span></a>
+    </nav>
+  </footer>
+</div>
+
+<script id="i18n-js">
+(function(){
+ function setLang(l){
+  var en=(l==='en');
+  document.body.classList.toggle('lang-en',en);
+  document.documentElement.lang=en?'en':'pt-PT';
+  document.querySelectorAll('[data-en-ph]').forEach(function(el){el.setAttribute('placeholder',en?el.getAttribute('data-en-ph'):el.getAttribute('data-pt-ph'));});
+  document.querySelectorAll('[data-en-val]').forEach(function(el){el.value=en?el.getAttribute('data-en-val'):el.getAttribute('data-pt-val');});
+  document.querySelectorAll('[data-en-title]').forEach(function(el){el.setAttribute('title',en?el.getAttribute('data-en-title'):el.getAttribute('data-pt-title'));});
+  document.querySelectorAll('option[data-en]').forEach(function(el){el.textContent=en?el.getAttribute('data-en'):el.getAttribute('data-pt');});
+  try{localStorage.setItem('physical-lang',l);}catch(e){}
+ }
+ window.__setLang=setLang;
+ document.addEventListener('click',function(e){
+  var el=e.target; if(!el||!el.textContent) return;
+  var t=el.textContent.trim();
+  if(t==='EN'||t==='ENGLISH'){setLang('en');}
+  else if(t==='PT'||t.indexOf('PORTUGU')===0){setLang('pt');}
+ },true);
+ var s=null; try{s=localStorage.getItem('physical-lang');}catch(e){}
+ if(s==='en') setLang('en');
+})();
+</script>
+</body></html>

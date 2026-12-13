@@ -1,0 +1,58 @@
+<!DOCTYPE html><html lang="pt-PT"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Physical — TV · Ligação perdida</title><script src="https://cdn.tailwindcss.com"></script><script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"></script><link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Oswald:wght@400;500;600;700&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet"><style>
+:root{--red:#EE0303;--gray:#747474;--line:#D1D1D1;}
+.font-bebas{font-family:'Bebas Neue',sans-serif;letter-spacing:.02em;}
+.font-oswald{font-family:'Oswald',sans-serif;}
+.font-mont{font-family:'Montserrat',sans-serif;}
+.spin{width:22px;height:22px;border:3px solid rgba(255,255,255,.14);border-top-color:var(--red);border-radius:50%;display:inline-block;vertical-align:middle;animation:rot .9s linear infinite;}
+@keyframes rot{to{transform:rotate(360deg)}}
+.icbox{width:150px;height:150px;border-radius:50%;background:rgba(238,3,3,.12);display:flex;align-items:center;justify-content:center;}
+.pill{clip-path:polygon(14px 0,100% 0,100% calc(100% - 14px),calc(100% - 14px) 100%,0 100%,0 14px);}
+</style>
+<style id="i18n-css">.i18n-en{display:none}.lang-en .i18n-pt{display:none}.lang-en .i18n-en{display:inline}</style>
+</head><body>
+<div class="w-[1280px] h-[720px] flex flex-col items-center justify-center relative overflow-hidden" style="background:radial-gradient(circle at 50% 38%, #170d0d 0%, #000 72%);">
+  <div class="absolute top-10 left-12 flex items-center gap-3"><span class="w-4 h-4" style="background:var(--red);"></span><span class="font-bebas text-4xl text-white tracking-wide">PHYSICAL</span><span class="font-oswald text-sm uppercase tracking-widest ml-2" style="color:var(--gray);">Aveiro</span></div>
+  <div class="absolute top-11 right-12 font-oswald text-base uppercase tracking-[0.25em]" style="color:var(--gray);"><span class="i18n-pt">Ecrã de aula</span><span class="i18n-en">Class screen</span></div>
+
+  <div class="icbox"><iconify-icon icon="lucide:wifi-off" class="text-white" style="font-size:72px;color:var(--red);"></iconify-icon></div>
+
+  <p class="font-oswald text-lg uppercase tracking-[0.4em] mt-12" style="color:var(--red);"><span class="i18n-pt">Sem sinal</span><span class="i18n-en">No signal</span></p>
+  <h1 class="font-bebas text-8xl leading-[0.9] text-white text-center mt-3"><span class="i18n-pt">LIGAÇÃO PERDIDA</span><span class="i18n-en">CONNECTION LOST</span></h1>
+  <p class="font-mont text-xl text-center mt-5 max-w-[760px]" style="color:#cfcfcf;"><span class="i18n-pt">Perdemos a ligação ao dispositivo. A aula continua na app — retoma a qualquer momento.</span><span class="i18n-en">We lost the connection to the device. The class keeps going in the app — resume anytime.</span></p>
+
+  <div class="pill flex items-center gap-4 mt-10 px-8 py-5" style="background:#0E0E0E;border:1px solid #2a1414;">
+    <span class="spin"></span>
+    <span class="font-oswald text-lg uppercase tracking-[0.2em] text-white"><span class="i18n-pt">A tentar reconectar…</span><span class="i18n-en">Reconnecting…</span></span>
+  </div>
+
+  <div class="flex items-center gap-8 mt-8">
+    <div class="flex items-center gap-2"><iconify-icon icon="lucide:wifi" style="color:var(--gray);font-size:20px;"></iconify-icon><span class="font-mont text-sm" style="color:var(--gray);"><span class="i18n-pt">Verifica o Wi-Fi do clube</span><span class="i18n-en">Check the club Wi-Fi</span></span></div>
+    <div class="flex items-center gap-2"><iconify-icon icon="lucide:smartphone" style="color:var(--gray);font-size:20px;"></iconify-icon><span class="font-mont text-sm" style="color:var(--gray);"><span class="i18n-pt">Ou volta a espelhar pela app</span><span class="i18n-en">Or cast again from the app</span></span></div>
+  </div>
+
+  <div class="absolute bottom-0 left-0 right-0 px-8 py-4" style="background:#0E0E0E;text-align:center;"><p class="font-mont text-base" style="color:var(--gray);"><span class="i18n-pt">Suporte do clube · 234 000 120 · aveiro@physical.pt</span><span class="i18n-en">Club support · 234 000 120 · aveiro@physical.pt</span></p></div>
+</div>
+<script id="i18n-js">
+(function(){
+ function setLang(l){
+  var en=(l==='en');
+  document.body.classList.toggle('lang-en',en);
+  document.documentElement.lang=en?'en':'pt-PT';
+  document.querySelectorAll('[data-en-ph]').forEach(function(el){el.setAttribute('placeholder',en?el.getAttribute('data-en-ph'):el.getAttribute('data-pt-ph'));});
+  document.querySelectorAll('[data-en-val]').forEach(function(el){el.value=en?el.getAttribute('data-en-val'):el.getAttribute('data-pt-val');});
+  document.querySelectorAll('[data-en-title]').forEach(function(el){el.setAttribute('title',en?el.getAttribute('data-en-title'):el.getAttribute('data-pt-title'));});
+  document.querySelectorAll('option[data-en]').forEach(function(el){el.textContent=en?el.getAttribute('data-en'):el.getAttribute('data-pt');});
+  try{localStorage.setItem('physical-lang',l);}catch(e){}
+ }
+ window.__setLang=setLang;
+ document.addEventListener('click',function(e){
+  var el=e.target; if(!el||!el.textContent) return;
+  var t=el.textContent.trim();
+  if(t==='EN'||t==='ENGLISH'){setLang('en');}
+  else if(t==='PT'||t.indexOf('PORTUGU')===0){setLang('pt');}
+ },true);
+ var s=null; try{s=localStorage.getItem('physical-lang');}catch(e){}
+ if(s==='en') setLang('en');
+})();
+</script>
+</body></html>

@@ -1,0 +1,67 @@
+<!DOCTYPE html><html lang="pt-PT"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Physical — RECUPERAR</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"></script>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Oswald:wght@400;500;600;700&family=Montserrat:wght@400;500;600;700&display=swap');
+:root{ --red:#EE0303; --graphite:#262626; --grey:#747474; --line:#D1D1D1; --gold1:#5B4A3A; --gold2:#B99B78; }
+*{ box-sizing:border-box; }
+.font-bebas{ font-family:'Bebas Neue', sans-serif; letter-spacing:0.02em; }
+.font-oswald{ font-family:'Oswald', sans-serif; }
+.font-mont{ font-family:'Montserrat', sans-serif; }
+.glass{ background:rgba(255,255,255,0.05); backdrop-filter:blur(20px); -webkit-backdrop-filter:blur(20px); border:1px solid rgba(255,255,255,0.08); }
+.glass-nav{ background:rgba(10,10,10,0.55); backdrop-filter:blur(24px); -webkit-backdrop-filter:blur(24px); }
+.gold-text{ background:linear-gradient(120deg,var(--gold1),var(--gold2)); -webkit-background-clip:text; background-clip:text; color:transparent; }
+::-webkit-scrollbar{ display:none; }
+html{ background-color:#000000; }
+</style>
+
+<style id="i18n-css">.i18n-en{display:none}.lang-en .i18n-pt{display:none}.lang-en .i18n-en{display:inline}</style>
+</head>
+<body>
+<div class="w-[375px] h-[812px] mx-auto flex flex-col overflow-hidden" style="background:linear-gradient(180deg,#000000 0%,#0E0E0E 100%);">
+  <header class="shrink-0 pt-14 px-5 pb-3">
+    <div class="flex items-center gap-3">
+      <a id="recuperar-back" href="02.html" class="w-9 h-9 rounded-full glass flex items-center justify-center"><iconify-icon icon="lucide:chevron-left" class="text-white text-xl"></iconify-icon></a>
+      <h1 class="font-bebas text-white text-3xl leading-none tracking-tight"><span class="i18n-pt">RECUPERAR</span><span class="i18n-en">RECOVER</span></h1>
+    </div>
+  </header>
+  <main class="flex-1 overflow-y-auto px-5 pb-6">
+  <div class="pt-6">
+    <div class="w-16 h-16 rounded-full glass flex items-center justify-center"><iconify-icon icon="lucide:key-round" class="text-[var(--red)] text-2xl"></iconify-icon></div>
+    <h2 class="font-bebas text-white text-4xl leading-none mt-5"><span class="i18n-pt">RECUPERAR</span><span class="i18n-en">RECOVER</span><br><span class="i18n-pt">ACESSO</span><span class="i18n-en">ACCESS</span></h2>
+    <p class="font-mont text-sm text-[var(--line)] mt-3"><span class="i18n-pt">Indica o teu email. Enviamos um link seguro para repores a palavra-passe.</span><span class="i18n-en">Enter your email. We&#x27;ll send a secure link to reset your password.</span></p>
+    <div class="mt-8"><div><p class="font-oswald text-[10px] tracking-widest text-[var(--grey)] uppercase mb-1.5"><span class="i18n-pt">Email</span><span class="i18n-en">Email</span></p><div class="glass rounded-2xl px-4 py-3.5 flex items-center gap-3"><iconify-icon icon="lucide:mail" class="text-[var(--grey)]"></iconify-icon><span class="font-mont text-sm text-white">rui.silva@email.pt</span></div></div></div>
+    <a id="recuperar-enviar" href="02.html" class="rounded-full w-full bg-[var(--red)] py-4 flex items-center justify-center mt-4"><span class="font-bebas text-white text-xl tracking-widest"><span class="i18n-pt">ENVIAR LINK</span><span class="i18n-en">SEND LINK</span></span></a>
+    <a id="recuperar-voltar" href="02.html" class="block text-center font-mont text-xs text-[var(--grey)] mt-4 underline"><span class="i18n-pt">Voltar ao login</span><span class="i18n-en">Back to login</span></a>
+  </div>
+  </main>
+
+</div>
+
+<script id="i18n-js">
+(function(){
+ function setLang(l){
+  var en=(l==='en');
+  document.body.classList.toggle('lang-en',en);
+  document.documentElement.lang=en?'en':'pt-PT';
+  document.querySelectorAll('[data-en-ph]').forEach(function(el){el.setAttribute('placeholder',en?el.getAttribute('data-en-ph'):el.getAttribute('data-pt-ph'));});
+  document.querySelectorAll('[data-en-val]').forEach(function(el){el.value=en?el.getAttribute('data-en-val'):el.getAttribute('data-pt-val');});
+  document.querySelectorAll('[data-en-title]').forEach(function(el){el.setAttribute('title',en?el.getAttribute('data-en-title'):el.getAttribute('data-pt-title'));});
+  document.querySelectorAll('option[data-en]').forEach(function(el){el.textContent=en?el.getAttribute('data-en'):el.getAttribute('data-pt');});
+  try{localStorage.setItem('physical-lang',l);}catch(e){}
+ }
+ window.__setLang=setLang;
+ document.addEventListener('click',function(e){
+  var el=e.target; if(!el||!el.textContent) return;
+  var t=el.textContent.trim();
+  if(t==='EN'||t==='ENGLISH'){setLang('en');}
+  else if(t==='PT'||t.indexOf('PORTUGU')===0){setLang('pt');}
+ },true);
+ var s=null; try{s=localStorage.getItem('physical-lang');}catch(e){}
+ if(s==='en') setLang('en');
+})();
+</script>
+</body></html>

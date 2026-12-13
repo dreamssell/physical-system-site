@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Physical — Ecossistema Digital</title>
+<meta name="description" content="Um ecossistema digital completo para uma marca de fitness: a app do sócio, a plataforma de gestão, o site de captação, os ecrãs de clube e a loja de produtos personalizados — tudo com a mesma identidade.">
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Oswald:wght@400;500;600;700&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --p-black:#000;--p-red:#EE0303;--p-white:#fff;--p-bronze:#5B4A3A;--p-bronze-lt:#B99B78;
+  --p-surface:#121212;--p-surface-2:#1b1b1b;--p-line:rgba(255,255,255,.12);--p-muted:rgba(255,255,255,.6);
+  --disp:'Bebas Neue',system-ui,sans-serif;--head:'Oswald',system-ui,sans-serif;--body:'Montserrat',system-ui,sans-serif;
+  --chamfer:polygon(0 0,calc(100% - 11px) 0,100% 11px,100% 100%,11px 100%,0 calc(100% - 11px));
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--p-black);color:var(--p-white);font-family:var(--body);
+  background-image:radial-gradient(1200px 600px at 80% -10%,rgba(238,3,3,.16),transparent 60%),radial-gradient(900px 500px at 0% 110%,rgba(185,155,120,.10),transparent 55%);}
+.i18n-en{display:none}.lang-en .i18n-pt{display:none}.lang-en .i18n-en{display:inline}
+.wrap{max-width:1180px;margin:0 auto;padding:0 28px}
+
+/* top bar */
+.bar{display:flex;align-items:center;justify-content:space-between;padding:26px 0}
+.bar .logo{height:40px;width:auto;display:block}
+.bar .logo svg{height:40px;width:auto;display:block}
+.langtog{display:inline-flex;border:1px solid var(--p-line);clip-path:var(--chamfer)}
+.langtog button{background:transparent;color:var(--p-muted);border:0;font-family:var(--head);font-weight:600;
+  letter-spacing:.08em;font-size:13px;padding:8px 14px;cursor:pointer}
+.langtog button.on{background:var(--p-red);color:#fff}
+
+/* hero */
+.hero{padding:56px 0 34px}
+.eyebrow{font-family:var(--head);text-transform:uppercase;letter-spacing:.34em;color:var(--p-red);font-weight:600;font-size:13px;margin:0 0 14px}
+.hero h1{font-family:var(--disp);font-weight:400;line-height:.92;letter-spacing:.01em;margin:0;
+  font-size:clamp(58px,10vw,128px);}
+.hero h1 .sub{display:block;color:var(--p-bronze-lt);font-size:.42em;letter-spacing:.14em;margin-top:.15em}
+.hero p{max-width:720px;color:var(--p-muted);font-size:17px;line-height:1.7;margin:22px 0 0}
+.stats{display:flex;gap:30px;flex-wrap:wrap;margin:34px 0 0;padding-top:26px;border-top:1px solid var(--p-line)}
+.stat .n{font-family:var(--disp);font-size:40px;line-height:1;color:#fff}
+.stat .n em{color:var(--p-red);font-style:normal}
+.stat .l{font-family:var(--head);text-transform:uppercase;letter-spacing:.14em;font-size:12px;color:var(--p-muted);margin-top:6px}
+
+/* cards */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:20px;padding:40px 0 20px}
+.card{position:relative;display:flex;flex-direction:column;gap:14px;background:var(--p-surface);
+  border:1px solid var(--p-line);clip-path:var(--chamfer);padding:26px 24px 24px;text-decoration:none;color:#fff;
+  transition:transform .18s ease,background .18s ease,border-color .18s ease;min-height:300px}
+.card:hover{transform:translateY(-4px);background:var(--p-surface-2);border-color:rgba(238,3,3,.5)}
+.card::after{content:"";position:absolute;left:0;top:0;width:4px;height:100%;background:var(--accent)}
+.card-top{display:flex;align-items:center;justify-content:space-between}
+.card-num{font-family:var(--disp);font-size:30px;color:var(--p-muted)}
+.card-ic{font-size:34px;color:var(--p-red)}
+.card-name{font-family:var(--disp);font-weight:400;font-size:34px;line-height:1;margin:0;letter-spacing:.02em}
+.card-meta{display:flex;gap:8px;flex-wrap:wrap}
+.tag{font-family:var(--head);text-transform:uppercase;letter-spacing:.1em;font-size:11px;color:var(--p-muted);
+  border:1px solid var(--p-line);padding:4px 9px}
+.card-desc{color:var(--p-muted);font-size:14px;line-height:1.6;margin:0;flex:1}
+.card-cta{font-family:var(--head);font-weight:600;text-transform:uppercase;letter-spacing:.12em;font-size:13px;
+  color:#fff;display:inline-flex;align-items:center;gap:8px}
+.card:hover .card-cta{color:var(--p-red)}
+
+/* footer */
+footer{border-top:1px solid var(--p-line);margin-top:40px;padding:30px 0 60px;color:var(--p-muted);font-size:13px;
+  display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+footer .dom{font-family:var(--head);letter-spacing:.1em;text-transform:uppercase;color:#fff}
+@media(max-width:640px){.hero h1{font-size:clamp(46px,14vw,70px)}.bar{padding:18px 0}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="bar">
+    <div class="logo"><svg version="1.2" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 950 390">
+	<title>physical_logo_get_excited_branco-svg</title>
+	<style>
+		.s0 { fill: #ffffff } 
+	</style>
+	<g id="geral_c__assinatura">
+		<path id="Layer" fill-rule="evenodd" class="s0" d="m103.7 236.9h-36.2v-148.2l26.1-24.3h70v128.7h-60zm23.9-76.8v-62.9h-23.9v62.9z"/>
+		<path id="Layer" class="s0" d="m218.6 135.3l18.7-0.1v-70.8h36.1v172.5h-36.1v-69h-18.7v68.9h-36.1v-172.4h36.1z"/>
+		<path id="Layer" class="s0" d="m356 64.4h37.6l-59.7 172.5h-36l22.2-66-36.2-106.5h37.3l16.7 53.4z"/>
+		<path id="Layer" class="s0" d="m471.9 236.9h-71v-53.7h36.1v21h23.7v-27.5l-58.7-43.2v-69h93.9v51.2h-32.8v-18.4h-25v22.6l58.8 43.1v50.7z"/>
+		<path id="Layer" class="s0" d="m631 204.2v-21h36.3v29.8l-23.9 23.9h-72.8v-148.8l25.7-23.7h71v65.1h-36.3v-32.3h-24.2v107z"/>
+		<path id="Layer" fill-rule="evenodd" class="s0" d="m722.1 236.9h-36.3v-145.2l27.8-27.3h68.6v172.5h-36.1v-56.7h-24zm24-89.4v-50.2h-24v50.2z"/>
+		<path id="Layer" class="s0" d="m882.9 204.2h-45.9v-139.8h-8.3l-27.8 27.3v145.2h54.1l27.9-25.8v-6.9z"/>
+		<path id="Layer" class="s0" d="m515.7 132.7h36.2v104.2h-36.2z"/>
+		<path id="Layer" class="s0" d="m551.9 64.4h-10.1l-26.1 23.9v26.9h36.2v-50.8z"/>
+		<path id="Layer" fill-rule="evenodd" class="s0" d="m887.6 294h-882v-229.3l63.4-57.7h875.4v228.2zm-849.4-32.6h835.6l38.1-39.4v-182.4h-830.2l-43.5 39.5z"/>
+		<path id="Layer" class="s0" d="m598.3 350.6h12.5v18c0 9.1-4.6 14.3-13.4 14.3-8.7 0-13.3-5.2-13.3-14.3v-29.6c0-9.1 4.6-14.3 13.3-14.3 8.8 0 13.4 5.2 13.4 14.3v5.5h-8.5v-6.1c0-4-1.8-5.6-4.6-5.6-2.9 0-4.7 1.6-4.7 5.6v30.8c0 4 1.8 5.5 4.7 5.5 2.8 0 4.6-1.5 4.6-5.5v-10.5h-4z"/>
+		<path id="Layer" class="s0" d="m625.5 349.4h12.3v8.1h-12.3v16.7h15.4v8.1h-24.4v-56.9h24.4v8.1h-15.4z"/>
+		<path id="Layer" class="s0" d="m643.9 325.4h27.6v8.1h-9.3v48.8h-9v-48.8h-9.4z"/>
+		<path id="Layer" class="s0" d="m697 349.4h12.3v8.1h-12.3v16.7h15.5v8.1h-24.5v-56.9h24.4v8.1h-15.4z"/>
+		<path id="Layer" class="s0" d="m747.8 325.4l-9.4 27.6 10 29.3h-9.4l-7.3-22.5-7.4 22.5h-8.4l10-29.3-9.3-27.6h9.2l6.8 21 6.9-21z"/>
+		<path id="Layer" class="s0" d="m777.6 361.1v7.6c0 9.1-4.5 14.3-13.3 14.3-8.8 0-13.3-5.3-13.3-14.4v-29.6c0-9.1 4.5-14.3 13.3-14.3 8.8 0 13.4 5.2 13.4 14.3v5.6h-8.5v-6.1c0-4.1-1.8-5.6-4.6-5.6-2.9 0-4.7 1.5-4.7 5.6v30.7c0 4.1 1.8 5.5 4.7 5.5 2.8 0 4.6-1.4 4.6-5.5v-8.1z"/>
+		<path id="Layer" class="s0" d="m783.1 325.4h8.9v56.9h-8.9z"/>
+		<path id="Layer" class="s0" d="m795.9 325.4h27.7v8.1h-9.4v48.8h-8.9v-48.8h-9.4z"/>
+		<path id="Layer" class="s0" d="m836.4 349.4h12.3v8.1h-12.3v16.7h15.5v8.1h-24.4v-56.9h24.4v8.1h-15.5z"/>
+		<path id="Layer" fill-rule="evenodd" class="s0" d="m857.4 325.4h14.1c9 0 13.4 5 13.4 14v28.8c0 9.1-4.4 14.1-13.4 14.1h-14.1zm8.9 8.1v40.7h5c2.9 0 4.6-1.5 4.6-5.5v-29.6c0-4.1-1.7-5.6-4.6-5.6z"/>
+		<path id="Layer" fill-rule="evenodd" class="s0" d="m873.8 63.7c10.4 0 18.4 7.9 18.4 18.9 0 11-8 18.9-18.4 18.9-10.5 0-18.5-7.9-18.5-18.9 0-11 8-18.9 18.5-18.9zm0 34.1c8.3 0 14.6-6.4 14.6-15.2 0-8.9-6.3-15.2-14.6-15.2-8.4 0-14.6 6.4-14.6 15.2 0 8.8 6.2 15.2 14.6 15.2zm2.6-3.9q-0.1-0.4-0.2-0.8-0.1-0.4-0.2-0.8 0-0.4 0-0.8 0-0.4 0-0.8v-2.4c0-2.4-0.8-3.3-2.7-3.3h-1.3v8.9h-4v-22.6h6.1c4.2 0 6 2 6 5.9v0.5c0 2.7-0.8 4.4-2.7 5.2 2.1 0.9 2.7 2.8 2.7 5.5v2.4q0 0.4 0 0.8 0 0.4 0.1 0.8 0.1 0.4 0.2 0.8 0.1 0.3 0.2 0.7zm-4.4-18.9v6.3h1.7c1.4 0 2.4-0.6 2.4-2.7v-0.9c0-1.9-0.6-2.7-2.2-2.7z"/>
+	</g>
+</svg></div>
+    <div class="langtog" role="group" aria-label="Language">
+      <button data-lang="pt" class="on">PT</button>
+      <button data-lang="en">EN</button>
+    </div>
+  </header>
+
+  <section class="hero">
+    <p class="eyebrow"><span class="i18n-pt">Physical · Ecossistema Digital</span><span class="i18n-en">Physical · Digital Ecosystem</span></p>
+    <h1>PHYSICAL<span class="sub"><span class="i18n-pt">Ecossistema Digital</span><span class="i18n-en">Digital Ecosystem</span></span></h1>
+    <p><span class="i18n-pt">Um ecossistema digital completo para uma marca de fitness: a app do sócio, a plataforma de gestão, o site de captação, os ecrãs de clube e a loja de produtos personalizados — tudo com a mesma identidade.</span><span class="i18n-en">A complete digital ecosystem for a fitness brand: the member app, the management platform, the acquisition website, the club screens and the personalized-product store — all under one identity.</span></p>
+    <div class="stats">
+      <div class="stat"><div class="n"><em>5</em></div><div class="l"><span class="i18n-pt">Aplicações</span><span class="i18n-en">Applications</span></div></div>
+      <div class="stat"><div class="n">86</div><div class="l"><span class="i18n-pt">Ecrãs</span><span class="i18n-en">Screens</span></div></div>
+      <div class="stat"><div class="n">PT<em>/</em>EN</div><div class="l"><span class="i18n-pt">Bilingue</span><span class="i18n-en">Bilingual</span></div></div>
+      <div class="stat"><div class="n">100<em>%</em></div><div class="l"><span class="i18n-pt">Estático</span><span class="i18n-en">Static</span></div></div>
+    </div>
+  </section>
+
+  <main class="grid">
+
+        <a class="card" href="socio/index.html" style="--accent: var(--p-red)">
+          <div class="card-top">
+            <span class="card-num">01</span>
+            <iconify-icon icon="mdi:cellphone" class="card-ic"></iconify-icon>
+          </div>
+          <h2 class="card-name">App do Sócio</h2>
+          <div class="card-meta">
+            <span class="tag">Mobile</span>
+            <span class="tag">27 <span class="i18n-pt">ecrãs</span><span class="i18n-en">screens</span></span>
+          </div>
+          <p class="card-desc"><span class="i18n-pt">A app móvel do sócio: cartão de acesso QR/NFC, reservas de aulas, planos de treino, videoaulas, chat com o treinador e gestão da adesão.</span><span class="i18n-en">The member's mobile app: QR/NFC access card, class booking, training plans, video classes, trainer chat and membership management.</span></p>
+          <span class="card-cta"><span class="i18n-pt">Abrir</span><span class="i18n-en">Open</span> <iconify-icon icon="mdi:arrow-right"></iconify-icon></span>
+        </a>
+
+        <a class="card" href="manager/index.html" style="--accent: var(--p-red)">
+          <div class="card-top">
+            <span class="card-num">02</span>
+            <iconify-icon icon="mdi:view-dashboard-outline" class="card-ic"></iconify-icon>
+          </div>
+          <h2 class="card-name">Physical Manager</h2>
+          <div class="card-meta">
+            <span class="tag">Desktop</span>
+            <span class="tag">26 <span class="i18n-pt">ecrãs</span><span class="i18n-en">screens</span></span>
+          </div>
+          <p class="card-desc"><span class="i18n-pt">A plataforma de gestão do clube: dashboards por função, sócios e fichas, check-in e catraca, área do treinador, CRM, financeiro e administração.</span><span class="i18n-en">The club management platform: role dashboards, members and records, check-in and turnstile, trainer area, CRM, finance and administration.</span></p>
+          <span class="card-cta"><span class="i18n-pt">Abrir</span><span class="i18n-en">Open</span> <iconify-icon icon="mdi:arrow-right"></iconify-icon></span>
+        </a>
+
+        <a class="card" href="site/index.html" style="--accent: var(--p-red)">
+          <div class="card-top">
+            <span class="card-num">03</span>
+            <iconify-icon icon="mdi:web" class="card-ic"></iconify-icon>
+          </div>
+          <h2 class="card-name">Site de Captação</h2>
+          <div class="card-meta">
+            <span class="tag">Desktop</span>
+            <span class="tag">14 <span class="i18n-pt">ecrãs</span><span class="i18n-en">screens</span></span>
+          </div>
+          <p class="card-desc"><span class="i18n-pt">O site público de captação: planos e preços, clubes e aulas, a marca, empresas, pré-inscrição e contactos.</span><span class="i18n-en">The public acquisition website: plans and pricing, clubs and classes, the brand, corporate, pre-registration and contacts.</span></p>
+          <span class="card-cta"><span class="i18n-pt">Abrir</span><span class="i18n-en">Open</span> <iconify-icon icon="mdi:arrow-right"></iconify-icon></span>
+        </a>
+
+        <a class="card" href="tv/index.html" style="--accent: var(--p-red)">
+          <div class="card-top">
+            <span class="card-num">04</span>
+            <iconify-icon icon="mdi:television" class="card-ic"></iconify-icon>
+          </div>
+          <h2 class="card-name">Ecrãs de Clube (TV)</h2>
+          <div class="card-meta">
+            <span class="tag">Desktop</span>
+            <span class="tag">4 <span class="i18n-pt">ecrãs</span><span class="i18n-en">screens</span></span>
+          </div>
+          <p class="card-desc"><span class="i18n-pt">Os ecrãs de clube e espelhamento: ecrã de aula para a TV e sinalética com a agenda, mais os estados de ligação.</span><span class="i18n-en">The club and mirroring screens: class screen for the TV and signage with the schedule, plus connection states.</span></p>
+          <span class="card-cta"><span class="i18n-pt">Abrir</span><span class="i18n-en">Open</span> <iconify-icon icon="mdi:arrow-right"></iconify-icon></span>
+        </a>
+
+        <a class="card" href="loja/index.html" style="--accent: var(--p-red)">
+          <div class="card-top">
+            <span class="card-num">05</span>
+            <iconify-icon icon="mdi:storefront-outline" class="card-ic"></iconify-icon>
+          </div>
+          <h2 class="card-name">Loja</h2>
+          <div class="card-meta">
+            <span class="tag">Desktop</span>
+            <span class="tag">15 <span class="i18n-pt">ecrãs</span><span class="i18n-en">screens</span></span>
+          </div>
+          <p class="card-desc"><span class="i18n-pt">A loja de produtos personalizados: montra, catálogo, personalização com pré-visualização, carrinho e checkout, mais o back-office de encomendas, stock e produção.</span><span class="i18n-en">The personalized-product store: storefront, catalogue, live personalization preview, cart and checkout, plus the back-office for orders, stock and production.</span></p>
+          <span class="card-cta"><span class="i18n-pt">Abrir</span><span class="i18n-en">Open</span> <iconify-icon icon="mdi:arrow-right"></iconify-icon></span>
+        </a>
+  </main>
+
+  <footer>
+    <span><span class="i18n-pt">Produto e demonstração com a identidade Physical.</span><span class="i18n-en">Product and demo in the Physical identity.</span></span>
+    <span class="dom">physical-system.pt</span>
+  </footer>
+</div>
+<script>
+(function(){
+  var KEY='physical-lang';
+  function apply(l){document.body.classList.toggle('lang-en',l==='en');
+    document.querySelectorAll('.langtog button').forEach(function(b){b.classList.toggle('on',b.dataset.lang===l);});}
+  apply(localStorage.getItem(KEY)||'pt');
+  document.querySelectorAll('.langtog button').forEach(function(b){
+    b.addEventListener('click',function(){var l=b.dataset.lang;localStorage.setItem(KEY,l);apply(l);});
+  });
+})();
+</script>
+</body>
+</html>

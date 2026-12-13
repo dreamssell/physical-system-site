@@ -1,0 +1,116 @@
+<!DOCTYPE html><html lang="pt-PT"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Physical Manager — Login</title><script src="https://cdn.tailwindcss.com"></script><script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"></script><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Oswald:wght@400;500;600;700&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet"><style>
+:root{--p-black:#000000;--p-white:#FFFFFF;--p-red:#EE0303;--p-graphite:#262626;--p-gray:#747474;--p-line:#D1D1D1;--p-paper:#F4F4F4;--p-green:#13832B;--p-amber:#C2710C;}
+.font-bebas{font-family:'Bebas Neue',sans-serif;letter-spacing:.02em;}
+.font-oswald{font-family:'Oswald',sans-serif;}
+.font-mont{font-family:'Montserrat',sans-serif;}
+.chamfer{clip-path:polygon(0 0,calc(100% - 11px) 0,100% 11px,100% 100%,11px 100%,0 calc(100% - 11px));}
+.chamfer-sm{clip-path:polygon(0 0,calc(100% - 7px) 0,100% 7px,100% 100%,7px 100%,0 calc(100% - 7px));}
+::-webkit-scrollbar{width:8px;height:8px;}::-webkit-scrollbar-track{background:#F4F4F4;}::-webkit-scrollbar-thumb{background:#D1D1D1;}
+.bar-rise{animation:rise .6s ease-out both;}@keyframes rise{from{transform:scaleY(0);}to{transform:scaleY(1);}}
+</style>
+<style id="i18n-css">.i18n-en{display:none}.lang-en .i18n-pt{display:none}.lang-en .i18n-en{display:inline}</style>
+
+<style id="pm-css">
+.pm-overlay{position:fixed;inset:0;z-index:220;display:none;align-items:center;justify-content:center;font-family:'Montserrat',sans-serif;}
+.pm-overlay.pm-open{display:flex;}
+.pm-overlay::before{content:"";position:absolute;inset:0;background:rgba(0,0,0,.55);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);}
+.pm-sheet{position:relative;width:100%;max-width:460px;max-height:90vh;overflow-y:auto;background:#fff;border-top:3px solid var(--p-red);padding:28px 28px 30px;margin:18px;box-shadow:0 30px 80px rgba(0,0,0,.4);animation:pm-pop .22s cubic-bezier(.2,.9,.25,1);clip-path:polygon(0 0,calc(100% - 11px) 0,100% 11px,100% 100%,11px 100%,0 calc(100% - 11px));}
+@keyframes pm-pop{from{transform:translateY(10px) scale(.985);opacity:0}to{transform:none;opacity:1}}
+.pm-close{position:absolute;top:15px;right:15px;width:34px;height:34px;display:flex;align-items:center;justify-content:center;color:var(--p-gray);background:transparent;border:none;cursor:pointer;}
+.pm-close:hover{color:var(--p-black);}
+.pm-ttl{font-family:'Bebas Neue',sans-serif;letter-spacing:.02em;color:var(--p-black);font-size:32px;line-height:1;padding-right:34px;}
+.pm-sub{font-size:13.5px;color:var(--p-gray);margin-top:9px;line-height:1.55;}
+.pm-field{display:block;margin-top:13px;}
+.pm-field>.pm-flbl{display:block;font-family:'Oswald',sans-serif;font-size:11px;letter-spacing:.09em;text-transform:uppercase;color:var(--p-gray);margin-bottom:5px;}
+.pm-field input,.pm-field select,.pm-field textarea{width:100%;padding:11px 13px;background:var(--p-paper);border:1px solid var(--p-line);font-family:'Montserrat',sans-serif;font-size:14px;color:var(--p-black);box-sizing:border-box;}
+.pm-field textarea{resize:vertical;}
+.pm-field input:focus,.pm-field select:focus,.pm-field textarea:focus{outline:none;border-color:var(--p-red);background:#fff;}
+.pm-grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+.pm-opt{display:flex;align-items:center;gap:13px;width:100%;padding:14px 15px;margin-top:10px;background:var(--p-paper);border:1px solid var(--p-line);color:var(--p-black);font-size:14px;text-align:left;cursor:pointer;text-decoration:none;clip-path:polygon(0 0,calc(100% - 11px) 0,100% 11px,100% 100%,11px 100%,0 calc(100% - 11px));}
+.pm-opt:hover{background:#ececec;border-color:var(--p-black);}
+.pm-opt>iconify-icon{font-size:21px;flex:none;color:var(--p-black);}
+.pm-lbl{display:flex;flex-direction:column;gap:2px;}
+.pm-cap{font-size:11px;color:var(--p-gray);}
+.pm-ck{margin-left:auto;color:var(--p-green);font-size:19px;}
+.pm-drop{margin-top:14px;padding:28px 16px;text-align:center;border:1.5px dashed var(--p-line);background:var(--p-paper);color:var(--p-gray);font-size:13px;line-height:1.6;cursor:pointer;}
+.pm-drop:hover{border-color:var(--p-black);}
+.pm-drop>iconify-icon{font-size:30px;display:block;margin:0 auto 8px;color:var(--p-gray);}
+.pm-btn{display:block;width:100%;text-align:center;padding:14px;margin-top:16px;font-family:'Bebas Neue',sans-serif;letter-spacing:.06em;font-size:19px;cursor:pointer;border:none;text-decoration:none;clip-path:polygon(0 0,calc(100% - 11px) 0,100% 11px,100% 100%,11px 100%,0 calc(100% - 11px));}
+.pm-btn-red{background:var(--p-red);color:#fff;}
+.pm-btn-ghost{background:#fff;border:1px solid var(--p-line);color:var(--p-black);margin-top:9px;clip-path:none;}
+.pm-pane{display:none;}
+.pm-pane.pm-on{display:block;}
+.pm-ctr{text-align:center;}
+.pm-ok{width:62px;height:62px;border-radius:50%;background:rgba(19,131,43,.13);display:flex;align-items:center;justify-content:center;margin:2px auto 4px;}
+.pm-ok>iconify-icon{font-size:30px;color:var(--p-green);}
+.pm-ok.pm-neu{background:rgba(0,0,0,.06);}
+.pm-ok.pm-neu>iconify-icon{color:var(--p-gray);}
+.pm-warn{width:58px;height:58px;border-radius:50%;background:rgba(238,3,3,.12);display:flex;align-items:center;justify-content:center;margin:0 0 4px;}
+.pm-warn>iconify-icon{font-size:27px;color:var(--p-red);}
+.pm-info{display:flex;gap:11px;padding:12px 14px;margin-top:13px;background:var(--p-paper);border:1px solid var(--p-line);font-size:13px;color:var(--p-black);line-height:1.5;align-items:flex-start;clip-path:polygon(0 0,calc(100% - 11px) 0,100% 11px,100% 100%,11px 100%,0 calc(100% - 11px));}
+.pm-info>iconify-icon{color:var(--p-red);font-size:18px;flex:none;margin-top:1px;}
+</style>
+</head><body>
+<div class="min-h-screen w-full flex font-mont">
+<div class="w-1/2 flex flex-col justify-between p-12" style="background:var(--p-black);">
+  <div class="flex items-center gap-2"><span class="w-3 h-3" style="background:var(--p-red);"></span><span class="font-bebas text-3xl text-white tracking-wide">PHYSICAL</span><span class="font-oswald text-xs uppercase tracking-widest ml-2" style="color:var(--p-gray);">Manager</span></div>
+  <div><h1 class="font-bebas text-7xl leading-none text-white"><span class="i18n-pt">GERIR É</span><span class="i18n-en">MANAGING IS</span><br><span style="color:var(--p-red);"><span class="i18n-pt">SIMPLES.</span><span class="i18n-en">SIMPLE.</span></span></h1><p class="font-mont text-sm mt-4 max-w-sm" style="color:var(--p-gray);"><span class="i18n-pt">Receção, sócios, catraca, finanças e CRM num só lugar. É simples, é preto no branco.</span><span class="i18n-en">Reception, members, turnstiles, finance and CRM in one place. Simple — black on white.</span></p></div>
+  <p class="font-mont text-xs" style="color:var(--p-gray);"><span class="i18n-pt">© Physical · Rede nacional · 30+ clubes</span><span class="i18n-en">© Physical · National network · 30+ clubs</span></p>
+</div>
+<div class="w-1/2 flex items-center justify-center" style="background:var(--p-paper);">
+  <div class="w-full max-w-sm px-8">
+    <p class="font-oswald text-xs uppercase tracking-widest mb-2" style="color:var(--p-red);"><span class="i18n-pt">Área de colaborador</span><span class="i18n-en">Staff area</span></p>
+    <h2 class="font-bebas text-5xl mb-6" style="color:var(--p-black);"><span class="i18n-pt">ENTRAR</span><span class="i18n-en">SIGN IN</span></h2>
+    <label class="font-oswald text-xs uppercase" style="color:var(--p-gray);"><span class="i18n-pt">E-mail</span><span class="i18n-en">E-mail</span></label>
+    <input class="w-full mt-1 mb-4 px-4 py-3 border chamfer-sm font-mont text-sm" style="border-color:var(--p-line);" value="ines.marques@physical.pt">
+    <label class="font-oswald text-xs uppercase" style="color:var(--p-gray);"><span class="i18n-pt">Palavra-passe</span><span class="i18n-en">Password</span></label>
+    <input type="password" class="w-full mt-1 mb-2 px-4 py-3 border chamfer-sm font-mont text-sm" style="border-color:var(--p-line);" value="••••••••">
+    <div class="flex items-center justify-between mb-6"><label class="flex items-center gap-2 font-mont text-xs" style="color:var(--p-gray);"><input type="checkbox" checked> <span class="i18n-pt">Manter sessão</span><span class="i18n-en">Keep me signed in</span></label><a id="mgr-login-forgot" data-pm-open="pm-forgot" href="#" class="font-mont text-xs" style="color:var(--p-red);"><span class="i18n-pt">Recuperar</span><span class="i18n-en">Recover</span></a></div>
+    <a id="mgr-login-enter" href="02.html" class="block text-center chamfer-sm py-4 font-oswald text-base uppercase tracking-wide text-white" style="background:var(--p-red);"><span class="i18n-pt">Entrar no Manager</span><span class="i18n-en">Sign in to Manager</span></a>
+    <p class="font-mont text-xs mt-4 text-center" style="color:var(--p-gray);"><span class="i18n-pt">Acesso por papel · Diretoria · Receção · Finanças · Treinador</span><span class="i18n-en">Role-based access · Management · Reception · Finance · Trainer</span></p>
+  </div>
+</div>
+</div>
+<script id="i18n-js">
+(function(){
+ function setLang(l){
+  var en=(l==='en');
+  document.body.classList.toggle('lang-en',en);
+  document.documentElement.lang=en?'en':'pt-PT';
+  document.querySelectorAll('[data-en-ph]').forEach(function(el){el.setAttribute('placeholder',en?el.getAttribute('data-en-ph'):el.getAttribute('data-pt-ph'));});
+  document.querySelectorAll('[data-en-val]').forEach(function(el){el.value=en?el.getAttribute('data-en-val'):el.getAttribute('data-pt-val');});
+  document.querySelectorAll('[data-en-title]').forEach(function(el){el.setAttribute('title',en?el.getAttribute('data-en-title'):el.getAttribute('data-pt-title'));});
+  document.querySelectorAll('option[data-en]').forEach(function(el){el.textContent=en?el.getAttribute('data-en'):el.getAttribute('data-pt');});
+  try{localStorage.setItem('physical-lang',l);}catch(e){}
+ }
+ window.__setLang=setLang;
+ document.addEventListener('click',function(e){
+  var el=e.target; if(!el||!el.textContent) return;
+  var t=el.textContent.trim();
+  if(t==='EN'||t==='ENGLISH'){setLang('en');}
+  else if(t==='PT'||t.indexOf('PORTUGU')===0){setLang('pt');}
+ },true);
+ var s=null; try{s=localStorage.getItem('physical-lang');}catch(e){}
+ if(s==='en') setLang('en');
+})();
+</script>
+<div class="pm-overlay" id="pm-forgot" role="dialog" aria-modal="true"><div class="pm-sheet"><button class="pm-close" data-pm-close aria-label="Fechar"><iconify-icon icon="lucide:x" style="font-size:22px"></iconify-icon></button><div class="pm-pane pm-on" data-pm-pane="1"><p class="pm-ttl"><span class="i18n-pt">RECUPERAR ACESSO</span><span class="i18n-en">RECOVER ACCESS</span></p><p class="pm-sub"><span class="i18n-pt">Enviamos um link seguro para o teu e-mail de colaborador.</span><span class="i18n-en">We will send a secure link to your staff e-mail.</span></p><label class="pm-field"><span class="pm-flbl"><span class="i18n-pt">E-mail profissional</span><span class="i18n-en">Work e-mail</span></span><input type="email" data-pt-ph="nome@physical.pt" data-en-ph="name@physical.pt" placeholder="nome@physical.pt"></label><button class="pm-btn pm-btn-red" data-pm-step="2"><span class="i18n-pt">ENVIAR LINK</span><span class="i18n-en">SEND LINK</span></button></div><div class="pm-pane" data-pm-pane="2"><div class="pm-ctr"><div class="pm-ok"><iconify-icon icon="lucide:mail-check"></iconify-icon></div><p class="pm-ttl" style="margin-top:10px"><span class="i18n-pt">VERIFICA O E-MAIL</span><span class="i18n-en">CHECK YOUR E-MAIL</span></p><p class="pm-sub"><span class="i18n-pt">Enviámos um link para repores a palavra-passe. Expira em 30 minutos.</span><span class="i18n-en">We sent a link to reset your password. It expires in 30 minutes.</span></p></div><button class="pm-btn pm-btn-red" data-pm-close><span class="i18n-pt">CONCLUÍDO</span><span class="i18n-en">DONE</span></button></div></div></div>
+<script id="pm-js">
+(function(){
+ if(window.__pmInit)return; window.__pmInit=1;
+ function reset(m){var ps=m.querySelectorAll('.pm-pane');ps.forEach(function(p,i){p.classList.toggle('pm-on',i===0);});}
+ function open(id){var m=document.getElementById(id);if(!m)return;reset(m);m.classList.add('pm-open');}
+ function closeAll(){document.querySelectorAll('.pm-overlay.pm-open').forEach(function(o){o.classList.remove('pm-open');});}
+ document.addEventListener('click',function(e){
+  var o=e.target.closest&&e.target.closest('[data-pm-open]');
+  if(o){e.preventDefault();open(o.getAttribute('data-pm-open'));return;}
+  var st=e.target.closest&&e.target.closest('[data-pm-step]');
+  if(st){e.preventDefault();var tg=st.getAttribute('data-pm-step');var sh=st.closest('.pm-sheet');if(sh){sh.querySelectorAll('.pm-pane').forEach(function(p){p.classList.toggle('pm-on',p.getAttribute('data-pm-pane')===tg);});}return;}
+  var c=e.target.closest&&e.target.closest('[data-pm-close]');
+  if(c){e.preventDefault();closeAll();return;}
+  if(e.target.classList&&e.target.classList.contains('pm-overlay')){closeAll();}
+ });
+ document.addEventListener('keydown',function(e){if(e.key==='Escape')closeAll();});
+})();
+</script>
+</body></html>

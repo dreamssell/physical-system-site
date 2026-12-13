@@ -1,0 +1,62 @@
+<!DOCTYPE html><html lang="pt-PT"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Physical — Splash</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"></script>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Oswald:wght@400;500;600;700&family=Montserrat:wght@400;500;600;700&display=swap');
+:root{ --red:#EE0303; --graphite:#262626; --grey:#747474; --line:#D1D1D1; --gold1:#5B4A3A; --gold2:#B99B78; }
+*{ box-sizing:border-box; }
+.font-bebas{ font-family:'Bebas Neue', sans-serif; letter-spacing:0.02em; }
+.font-oswald{ font-family:'Oswald', sans-serif; }
+.font-mont{ font-family:'Montserrat', sans-serif; }
+.glass{ background:rgba(255,255,255,0.05); backdrop-filter:blur(20px); -webkit-backdrop-filter:blur(20px); border:1px solid rgba(255,255,255,0.08); }
+.glass-nav{ background:rgba(10,10,10,0.55); backdrop-filter:blur(24px); -webkit-backdrop-filter:blur(24px); }
+.gold-text{ background:linear-gradient(120deg,var(--gold1),var(--gold2)); -webkit-background-clip:text; background-clip:text; color:transparent; }
+::-webkit-scrollbar{ display:none; }
+html{ background-color:#000000; }
+</style>
+
+<style id="i18n-css">.i18n-en{display:none}.lang-en .i18n-pt{display:none}.lang-en .i18n-en{display:inline}</style>
+</head>
+<body>
+<div class="w-[375px] h-[812px] mx-auto flex flex-col overflow-hidden" style="background:linear-gradient(180deg,#000000 0%,#0E0E0E 100%);">
+  <div class="flex-1 flex flex-col items-center justify-center px-8 relative">
+    <div class="absolute inset-0" style="background:radial-gradient(600px 400px at 50% 30%, rgba(238,3,3,0.18), transparent 70%);"></div>
+    <div class="relative flex flex-col items-center">
+      <div class="flex items-center gap-2"><span class="font-bebas text-white text-6xl leading-none">PHYSICAL</span><span class="w-4 h-4 bg-[var(--red)] inline-block rounded-full mt-2"></span></div>
+      <p class="font-oswald text-[13px] tracking-[0.35em] text-[var(--grey)] uppercase mt-4">From fitness to life</p>
+    </div>
+  </div>
+  <div class="shrink-0 px-8 pb-16 relative">
+    <a id="splash-entrar" href="02.html" class="rounded-full w-full bg-[var(--red)] py-4 flex items-center justify-center mt-4"><iconify-icon icon="lucide:log-in" class="text-white text-xl mr-2"></iconify-icon><span class="font-bebas text-white text-xl tracking-widest"><span class="i18n-pt">ENTRAR</span><span class="i18n-en">SIGN IN</span></span></a>
+    <a id="splash-criar" href="03.html" class="rounded-full w-full border-2 border-white/80 py-3.5 flex items-center justify-center mt-3"><span class="font-bebas text-white text-base tracking-widest"><span class="i18n-pt">CRIAR CONTA</span><span class="i18n-en">CREATE ACCOUNT</span></span></a>
+    <p class="text-center font-mont text-[11px] text-[var(--grey)] mt-5"><span class="i18n-pt">Sem fidelização · Tudo incluído · 30+ clubes</span><span class="i18n-en">No lock-in · All included · 30+ clubs</span></p>
+  </div>
+</div>
+
+<script id="i18n-js">
+(function(){
+ function setLang(l){
+  var en=(l==='en');
+  document.body.classList.toggle('lang-en',en);
+  document.documentElement.lang=en?'en':'pt-PT';
+  document.querySelectorAll('[data-en-ph]').forEach(function(el){el.setAttribute('placeholder',en?el.getAttribute('data-en-ph'):el.getAttribute('data-pt-ph'));});
+  document.querySelectorAll('[data-en-val]').forEach(function(el){el.value=en?el.getAttribute('data-en-val'):el.getAttribute('data-pt-val');});
+  document.querySelectorAll('[data-en-title]').forEach(function(el){el.setAttribute('title',en?el.getAttribute('data-en-title'):el.getAttribute('data-pt-title'));});
+  document.querySelectorAll('option[data-en]').forEach(function(el){el.textContent=en?el.getAttribute('data-en'):el.getAttribute('data-pt');});
+  try{localStorage.setItem('physical-lang',l);}catch(e){}
+ }
+ window.__setLang=setLang;
+ document.addEventListener('click',function(e){
+  var el=e.target; if(!el||!el.textContent) return;
+  var t=el.textContent.trim();
+  if(t==='EN'||t==='ENGLISH'){setLang('en');}
+  else if(t==='PT'||t.indexOf('PORTUGU')===0){setLang('pt');}
+ },true);
+ var s=null; try{s=localStorage.getItem('physical-lang');}catch(e){}
+ if(s==='en') setLang('en');
+})();
+</script>
+</body></html>

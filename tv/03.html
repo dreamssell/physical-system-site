@@ -1,0 +1,58 @@
+<!DOCTYPE html><html lang="pt-PT"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Physical — TV · À espera de ligação</title><script src="https://cdn.tailwindcss.com"></script><script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"></script><link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Oswald:wght@400;500;600;700&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet"><style>
+:root{--red:#EE0303;--gray:#747474;--line:#D1D1D1;}
+.font-bebas{font-family:'Bebas Neue',sans-serif;letter-spacing:.02em;}
+.font-oswald{font-family:'Oswald',sans-serif;}
+.font-mont{font-family:'Montserrat',sans-serif;}
+.pulse{position:relative;width:150px;height:150px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:rgba(238,3,3,.12);}
+.pulse::before,.pulse::after{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid var(--red);animation:pr 2.4s ease-out infinite;}
+.pulse::after{animation-delay:1.2s;}
+@keyframes pr{0%{transform:scale(.6);opacity:.85}100%{transform:scale(1.9);opacity:0}}
+.code{clip-path:polygon(14px 0,100% 0,100% calc(100% - 14px),calc(100% - 14px) 100%,0 100%,0 14px);}
+.dot{width:10px;height:10px;border-radius:50%;background:var(--red);display:inline-block;animation:bl 1.4s ease-in-out infinite;}
+.dot:nth-child(2){animation-delay:.2s}.dot:nth-child(3){animation-delay:.4s}
+@keyframes bl{0%,100%{opacity:.25}50%{opacity:1}}
+</style>
+<style id="i18n-css">.i18n-en{display:none}.lang-en .i18n-pt{display:none}.lang-en .i18n-en{display:inline}</style>
+</head><body>
+<div class="w-[1280px] h-[720px] flex flex-col items-center justify-center relative overflow-hidden" style="background:radial-gradient(circle at 50% 38%, #151515 0%, #000 72%);">
+  <div class="absolute top-10 left-12 flex items-center gap-3"><span class="w-4 h-4" style="background:var(--red);"></span><span class="font-bebas text-4xl text-white tracking-wide">PHYSICAL</span><span class="font-oswald text-sm uppercase tracking-widest ml-2" style="color:var(--gray);">Aveiro</span></div>
+  <div class="absolute top-11 right-12 font-oswald text-base uppercase tracking-[0.25em]" style="color:var(--gray);"><span class="i18n-pt">Ecrã de aula</span><span class="i18n-en">Class screen</span></div>
+
+  <div class="pulse"><iconify-icon icon="lucide:cast" class="text-white" style="font-size:72px;"></iconify-icon></div>
+
+  <p class="font-oswald text-lg uppercase tracking-[0.4em] mt-12" style="color:var(--red);"><span class="i18n-pt">A aguardar</span><span class="i18n-en">Waiting</span></p>
+  <h1 class="font-bebas text-8xl leading-[0.9] text-white text-center mt-3"><span class="i18n-pt">À ESPERA DE LIGAÇÃO</span><span class="i18n-en">WAITING FOR A DEVICE</span></h1>
+  <p class="font-mont text-xl text-center mt-5 max-w-[760px]" style="color:#cfcfcf;"><span class="i18n-pt">Na app Physical, abre <b>Videoaula › Espelhar na TV</b> e escolhe este ecrã.</span><span class="i18n-en">In the Physical app, open <b>Class video › Cast to TV</b> and pick this screen.</span></p>
+
+  <div class="code flex items-center gap-5 mt-10 px-8 py-5" style="background:#0E0E0E;border:1px solid #1f1f1f;">
+    <div class="text-left"><p class="font-oswald text-xs uppercase tracking-[0.3em]" style="color:var(--gray);"><span class="i18n-pt">Código da sala</span><span class="i18n-en">Room code</span></p><p class="font-bebas text-6xl text-white leading-none mt-1">4471</p></div>
+    <span class="w-px h-14" style="background:#262626;"></span>
+    <span class="font-mont text-sm" style="color:var(--gray);"><span class="dot"></span> <span class="dot"></span> <span class="dot"></span>&nbsp; <span class="i18n-pt">A procurar dispositivos…</span><span class="i18n-en">Searching for devices…</span></span>
+  </div>
+
+  <div class="absolute bottom-8 px-8 py-4" style="background:#0E0E0E;width:100%;text-align:center;"><p class="font-mont text-base" style="color:var(--gray);"><span class="i18n-pt">Reserva pela app · entra num segundo com o cartão digital (QR / NFC)</span><span class="i18n-en">Book via the app · enter in a second with the digital card (QR / NFC)</span></p></div>
+</div>
+<script id="i18n-js">
+(function(){
+ function setLang(l){
+  var en=(l==='en');
+  document.body.classList.toggle('lang-en',en);
+  document.documentElement.lang=en?'en':'pt-PT';
+  document.querySelectorAll('[data-en-ph]').forEach(function(el){el.setAttribute('placeholder',en?el.getAttribute('data-en-ph'):el.getAttribute('data-pt-ph'));});
+  document.querySelectorAll('[data-en-val]').forEach(function(el){el.value=en?el.getAttribute('data-en-val'):el.getAttribute('data-pt-val');});
+  document.querySelectorAll('[data-en-title]').forEach(function(el){el.setAttribute('title',en?el.getAttribute('data-en-title'):el.getAttribute('data-pt-title'));});
+  document.querySelectorAll('option[data-en]').forEach(function(el){el.textContent=en?el.getAttribute('data-en'):el.getAttribute('data-pt');});
+  try{localStorage.setItem('physical-lang',l);}catch(e){}
+ }
+ window.__setLang=setLang;
+ document.addEventListener('click',function(e){
+  var el=e.target; if(!el||!el.textContent) return;
+  var t=el.textContent.trim();
+  if(t==='EN'||t==='ENGLISH'){setLang('en');}
+  else if(t==='PT'||t.indexOf('PORTUGU')===0){setLang('pt');}
+ },true);
+ var s=null; try{s=localStorage.getItem('physical-lang');}catch(e){}
+ if(s==='en') setLang('en');
+})();
+</script>
+</body></html>
