@@ -1,0 +1,36 @@
+{
+  "name": "Physical · Treinador",
+  "short_name": "Treinador",
+  "description": "O posto de trabalho do personal trainer: carteira de alunos e ficha 360, construtor de planos de treino, marcações 1-a-1, avaliações e evolução, mensagens e comissões, mais um centro de performance com analítica de dados, telemetria ao vivo (FC, VBT, equipamento IoT), carga e prontidão, relatórios/BI e dispositivos — pensado para o tablet no chão de treino.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#141414",
+  "theme_color": "#EE0303",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-maskable-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
