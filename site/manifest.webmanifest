@@ -1,7 +1,7 @@
 {
   "name": "Physical · Site",
   "short_name": "Site",
-  "description": "O site público de captação: planos e preços, clubes e aulas, a marca, empresas, pré-inscrição e contactos.",
+  "description": "O site público de captação: planos e preços por clube (sócio fundador, inscrição e tudo incluído), como funciona, clubes e aulas, a marca, FAQ, empresas, e pré-inscrição que gera um lead no CRM.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

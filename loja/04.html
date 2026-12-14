@@ -20,6 +20,40 @@
 .swatch{width:26px;height:26px;border:2px solid var(--p-line);cursor:pointer;}
 .swatch.on{border-color:var(--p-black);}
 a{text-decoration:none;}
+/* --- segmented control (bordado tipo / posição / tabs) --- */
+.seg{display:inline-flex;border:1px solid var(--p-line);background:#fff;overflow:hidden;}
+.seg>button{font-family:'Oswald',sans-serif;font-size:12px;letter-spacing:.06em;text-transform:uppercase;padding:8px 14px;background:#fff;color:var(--p-gray);border:0;cursor:pointer;border-right:1px solid var(--p-line);}
+.seg>button:last-child{border-right:0;}
+.seg>button.on{background:var(--p-black);color:#fff;}
+/* --- size chips --- */
+.szc{font-family:'Oswald',sans-serif;font-size:14px;min-width:54px;padding:9px 12px;border:2px solid var(--p-line);background:#fff;cursor:pointer;}
+.szc.on{border-color:var(--p-black);}
+.szc.off{opacity:.38;text-decoration:line-through;cursor:not-allowed;}
+/* --- variant matrix --- */
+.vmx{width:100%;border-collapse:collapse;}
+.vmx th{font-family:'Oswald',sans-serif;font-size:10.5px;letter-spacing:.07em;text-transform:uppercase;color:#fff;background:var(--p-black);padding:8px 9px;text-align:left;}
+.vmx td{font-family:'Montserrat',sans-serif;font-size:12.5px;color:var(--p-graphite);padding:7px 9px;border-bottom:1px solid var(--p-line);}
+.vmx input{width:100%;padding:6px 8px;border:1px solid var(--p-line);background:var(--p-paper);font-family:'Montserrat',sans-serif;font-size:12.5px;}
+.vmx input:focus{outline:none;border-color:var(--p-red);background:#fff;}
+.vdot{width:14px;height:14px;display:inline-block;border:1px solid var(--p-line);vertical-align:middle;margin-right:7px;}
+/* --- stock heat cell --- */
+.heat{display:flex;align-items:center;justify-content:center;height:46px;font-family:'Bebas Neue',sans-serif;font-size:22px;line-height:1;color:#fff;}
+/* --- upload dropzone + gallery --- */
+.drop{border:2px dashed var(--p-line);background:var(--p-paper);padding:20px;text-align:center;cursor:pointer;color:var(--p-gray);}
+.drop:hover{border-color:var(--p-red);color:var(--p-black);}
+.galt{position:relative;width:70px;height:70px;overflow:hidden;border:1px solid var(--p-line);flex:0 0 auto;}
+.galt img{width:100%;height:100%;object-fit:cover;}
+.galt .galx{position:absolute;top:0;right:0;width:18px;height:18px;display:flex;align-items:center;justify-content:center;background:var(--p-black);color:#fff;font-size:11px;}
+.galt.main::after{content:"°5";position:absolute;left:3px;bottom:0;color:var(--p-bronze-lt);font-size:13px;}
+/* --- segment chips / tags --- */
+.chip{display:inline-flex;align-items:center;gap:5px;padding:4px 10px;font-family:'Montserrat',sans-serif;font-size:11px;font-weight:600;border:1px solid var(--p-line);background:#fff;}
+/* --- customer timeline --- */
+.tl{position:relative;padding-left:22px;}
+.tl::before{content:"";position:absolute;left:5px;top:4px;bottom:4px;width:2px;background:var(--p-line);}
+.tl-i{position:relative;padding:0 0 15px 0;}
+.tl-i::before{content:"";position:absolute;left:-21px;top:3px;width:12px;height:12px;border-radius:50%;background:var(--p-red);border:2px solid #fff;box-shadow:0 0 0 1px var(--p-line);}
+/* --- engraving overlay on product hero --- */
+.eng-ov{position:absolute;left:50%;transform:translateX(-50%);font-family:'Bebas Neue',sans-serif;letter-spacing:.18em;pointer-events:none;white-space:nowrap;text-shadow:0 1px 2px rgba(0,0,0,.35);}
 </style>
 <style id="i18n-css">.i18n-en{display:none}.lang-en .i18n-pt{display:none}.lang-en .i18n-en{display:inline}</style>
 <style id="pm-css">
@@ -76,14 +110,15 @@ var s=null;try{s=localStorage.getItem('physical-lang');}catch(e){}if(s==='en')se
 })();</script>
 <script id="pm-js">(function(){
  if(window.__pmInit)return;window.__pmInit=1;
- function reset(m){m.querySelectorAll('.pm-pane').forEach(function(p,i){p.classList.toggle('pm-on',i===0);});}
+ function reset(m){m.querySelectorAll('.pm-pane').forEach(function(p,i){p.classList.toggle('pm-on',i===0);});
+  m.querySelectorAll('[data-pm-step]').forEach(function(b,i){b.classList.toggle('on',i===0);});}
  function open(id){var m=document.getElementById(id);if(!m)return;reset(m);m.classList.add('pm-open');}
  function closeAll(){document.querySelectorAll('.pm-overlay.pm-open').forEach(function(o){o.classList.remove('pm-open');});}
  document.addEventListener('click',function(e){
   var o=e.target.closest&&e.target.closest('[data-pm-open]');
   if(o){e.preventDefault();open(o.getAttribute('data-pm-open'));return;}
   var st=e.target.closest&&e.target.closest('[data-pm-step]');
-  if(st){e.preventDefault();var tg=st.getAttribute('data-pm-step');var sh=st.closest('.pm-sheet');if(sh){sh.querySelectorAll('.pm-pane').forEach(function(p){p.classList.toggle('pm-on',p.getAttribute('data-pm-pane')===tg);});}return;}
+  if(st){e.preventDefault();var tg=st.getAttribute('data-pm-step');var sh=st.closest('.pm-sheet');if(sh){sh.querySelectorAll('.pm-pane').forEach(function(p){p.classList.toggle('pm-on',p.getAttribute('data-pm-pane')===tg);});sh.querySelectorAll('[data-pm-step]').forEach(function(b){b.classList.toggle('on',b.getAttribute('data-pm-step')===tg);});}return;}
   var c=e.target.closest&&e.target.closest('[data-pm-close]');
   if(c){e.preventDefault();closeAll();return;}
   if(e.target.classList&&e.target.classList.contains('pm-overlay')){closeAll();}

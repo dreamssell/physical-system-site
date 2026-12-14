@@ -16,6 +16,40 @@
 .gold-text{ background:linear-gradient(120deg,var(--gold1),var(--gold2)); -webkit-background-clip:text; background-clip:text; color:transparent; }
 ::-webkit-scrollbar{ display:none; }
 html{ background-color:#000000; }
+/* --- adesão wizard --- */
+.chamf{clip-path:polygon(11px 0,100% 0,100% calc(100% - 11px),calc(100% - 11px) 100%,0 100%,0 11px);}
+.wz-bar{display:flex;gap:6px;margin:2px 0 6px;}
+.wz-seg{flex:1;height:4px;border-radius:2px;background:rgba(255,255,255,.12);transition:background .25s;}
+.wz-seg.on{background:var(--red);}
+.wz-step{display:none;}
+.wz-step.wz-on{display:block;animation:wz-fade .3s ease;}
+@keyframes wz-fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.wz-eyebrow{font-family:'Oswald',sans-serif;font-size:10px;letter-spacing:.24em;color:var(--red);text-transform:uppercase;font-weight:600;}
+.wz-h{font-family:'Bebas Neue',sans-serif;font-size:30px;line-height:1;color:#fff;margin-top:4px;letter-spacing:.01em;}
+.selcard{position:relative;display:block;width:100%;text-align:left;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);padding:15px 16px;cursor:pointer;color:#fff;transition:border-color .15s,background .15s;}
+.selcard.chamf{clip-path:polygon(11px 0,100% 0,100% calc(100% - 11px),calc(100% - 11px) 100%,0 100%,0 11px);}
+.selcard+.selcard{margin-top:10px;}
+.selcard:hover{border-color:rgba(255,255,255,.26);}
+.selcard.sel{border-color:var(--red);background:rgba(238,3,3,.08);}
+.selcard .tick{position:absolute;top:15px;right:15px;width:22px;height:22px;border-radius:50%;border:2px solid rgba(255,255,255,.22);display:flex;align-items:center;justify-content:center;color:transparent;font-size:13px;}
+.selcard.sel .tick{background:var(--red);border-color:var(--red);color:#fff;}
+.plan-name{font-family:'Bebas Neue',sans-serif;font-size:26px;line-height:1;letter-spacing:.02em;}
+.plan-price{font-family:'Bebas Neue',sans-serif;font-size:24px;color:#fff;line-height:1;margin-top:3px;}
+.plan-price small{font-family:'Montserrat',sans-serif;font-size:11px;color:var(--grey);font-weight:500;letter-spacing:0;}
+.plan-feat{font-family:'Montserrat',sans-serif;font-size:12px;color:var(--line);display:flex;align-items:center;gap:7px;margin-top:7px;}
+.plan-feat iconify-icon{color:#13832B;font-size:14px;flex:none;}
+.plan-tag{display:inline-block;background:var(--red);color:#fff;font-family:'Oswald',sans-serif;font-weight:600;font-size:9px;letter-spacing:.16em;text-transform:uppercase;padding:3px 9px;margin-bottom:9px;}
+.mth-ttl{font-family:'Montserrat',sans-serif;font-weight:600;font-size:14px;color:#fff;}
+.mth-sub{font-family:'Montserrat',sans-serif;font-size:11px;color:var(--grey);margin-top:2px;}
+.mfields{margin-top:14px;}
+.sumrow{display:flex;align-items:center;justify-content:space-between;padding:12px 0;border-bottom:1px solid rgba(255,255,255,.08);}
+.sumrow:last-child{border-bottom:0;}
+.sumrow .k{font-family:'Oswald',sans-serif;font-size:10px;letter-spacing:.14em;color:var(--grey);text-transform:uppercase;}
+.sumrow .v{font-family:'Montserrat',sans-serif;font-size:14px;color:#fff;font-weight:600;text-align:right;}
+.btn-red{display:block;width:100%;text-align:center;background:var(--red);color:#fff;font-family:'Bebas Neue',sans-serif;letter-spacing:.08em;font-size:20px;padding:15px;border-radius:999px;border:0;cursor:pointer;text-decoration:none;}
+.btn-ghost{display:block;width:100%;text-align:center;background:transparent;color:#fff;font-family:'Bebas Neue',sans-serif;letter-spacing:.08em;font-size:18px;padding:13px;border-radius:999px;border:1px solid rgba(255,255,255,.22);cursor:pointer;text-decoration:none;}
+.ob-step{display:flex;align-items:center;gap:13px;padding:13px 14px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08);margin-top:10px;text-decoration:none;color:#fff;clip-path:polygon(11px 0,100% 0,100% calc(100% - 11px),calc(100% - 11px) 100%,0 100%,0 11px);}
+.ob-num{width:26px;height:26px;border-radius:50%;background:rgba(238,3,3,.15);color:var(--red);font-family:'Bebas Neue',sans-serif;font-size:15px;display:flex;align-items:center;justify-content:center;flex:none;}
 </style>
 
 <style id="i18n-css">.i18n-en{display:none}.lang-en .i18n-pt{display:none}.lang-en .i18n-en{display:inline}</style>
@@ -37,19 +71,133 @@ html{ background-color:#000000; }
       <h1 class="font-bebas text-white text-3xl leading-none tracking-tight"><span class="i18n-pt">CRIAR CONTA</span><span class="i18n-en">CREATE ACCOUNT</span></h1>
     </div>
   </header>
-  <main class="flex-1 overflow-y-auto px-5 pb-6">
-  <div class="pt-2">
-    <p class="font-mont text-sm text-[var(--line)]"><span class="i18n-pt">Cria a tua conta em 1 minuto. Sem papelada.</span><span class="i18n-en">Create your account in 1 minute. No paperwork.</span></p>
-    <div class="mt-6 space-y-4">
-      <div><p class="font-oswald text-[10px] tracking-widest text-[var(--grey)] uppercase mb-1.5"><span class="i18n-pt">Nome completo</span><span class="i18n-en">Full name</span></p><div class="glass rounded-2xl px-4 py-3.5 flex items-center gap-3"><iconify-icon icon="lucide:user" class="text-[var(--grey)]"></iconify-icon><span class="font-mont text-sm text-white">Rui Silva</span></div></div>
-      <div><p class="font-oswald text-[10px] tracking-widest text-[var(--grey)] uppercase mb-1.5"><span class="i18n-pt">Email</span><span class="i18n-en">Email</span></p><div class="glass rounded-2xl px-4 py-3.5 flex items-center gap-3"><iconify-icon icon="lucide:mail" class="text-[var(--grey)]"></iconify-icon><span class="font-mont text-sm text-white">rui.silva@email.pt</span></div></div>
-      <div><p class="font-oswald text-[10px] tracking-widest text-[var(--grey)] uppercase mb-1.5"><span class="i18n-pt">Telemóvel</span><span class="i18n-en">Mobile</span></p><div class="glass rounded-2xl px-4 py-3.5 flex items-center gap-3"><iconify-icon icon="lucide:phone" class="text-[var(--grey)]"></iconify-icon><span class="font-mont text-sm text-white">+351 912 345 678</span></div></div>
-      <div><p class="font-oswald text-[10px] tracking-widest text-[var(--grey)] uppercase mb-1.5"><span class="i18n-pt">Palavra-passe</span><span class="i18n-en">Password</span></p><div class="glass rounded-2xl px-4 py-3.5 flex items-center gap-3"><iconify-icon icon="lucide:lock" class="text-[var(--grey)]"></iconify-icon><span class="font-mont text-sm text-white">••••••••</span></div></div>
+  <main class="flex-1 overflow-y-auto px-5 pb-7">
+    <div id="wzbar">
+      <div class="wz-bar"><span class="wz-seg"></span><span class="wz-seg"></span><span class="wz-seg"></span><span class="wz-seg"></span></div>
+      <p class="font-oswald text-[10px] tracking-widest text-[var(--grey)] uppercase mb-5"><span class="i18n-pt">Passo</span><span class="i18n-en">Step</span> <span id="wz-num">1</span> <span class="i18n-pt">de</span><span class="i18n-en">of</span> 4</p>
     </div>
-    <label class="flex items-start gap-3 mt-5"><span class="w-5 h-5 rounded-md bg-[var(--red)] flex items-center justify-center mt-0.5"><iconify-icon icon="lucide:check" class="text-white text-xs"></iconify-icon></span><span class="font-mont text-[11px] text-[var(--grey)] leading-snug"><span class="i18n-pt">Aceito os termos, a política de privacidade e o tratamento dos meus dados (RGPD).</span><span class="i18n-en">I accept the terms, the privacy policy and the processing of my data (GDPR).</span></span></label>
-    <a id="registo-criar" href="05.html" class="rounded-full w-full bg-[var(--red)] py-4 flex items-center justify-center mt-4"><span class="font-bebas text-white text-xl tracking-widest"><span class="i18n-pt">CRIAR CONTA</span><span class="i18n-en">CREATE ACCOUNT</span></span></a>
-    <p class="text-center font-mont text-xs text-[var(--grey)] mt-4"><span class="i18n-pt">Já tens conta?</span><span class="i18n-en">Already have an account?</span> <a id="registo-login" href="02.html" class="text-[var(--red)] font-semibold"><span class="i18n-pt">Entrar</span><span class="i18n-en">Sign in</span></a></p>
-  </div>
+
+    <!-- STEP 1 · Conta -->
+    <div class="wz-step wz-on" data-wz="1">
+      <p class="wz-eyebrow"><span class="i18n-pt">A tua conta</span><span class="i18n-en">Your account</span></p>
+      <h2 class="wz-h"><span class="i18n-pt">COMEÇA AQUI</span><span class="i18n-en">START HERE</span></h2>
+      <p class="font-mont text-xs text-[var(--grey)] mt-2"><span class="i18n-pt">Cria a conta em 1 minuto. Sem papelada.</span><span class="i18n-en">Create your account in 1 minute. No paperwork.</span></p>
+      <div class="mt-5 space-y-4">
+        <div><p class="font-oswald text-[10px] tracking-widest text-[var(--grey)] uppercase mb-1.5"><span class="i18n-pt">Nome completo</span><span class="i18n-en">Full name</span></p><div class="glass rounded-2xl px-4 py-3.5 flex items-center gap-3"><iconify-icon icon="lucide:user" class="text-[var(--grey)]"></iconify-icon><span class="font-mont text-sm text-white">Rui Silva</span></div></div>
+        <div><p class="font-oswald text-[10px] tracking-widest text-[var(--grey)] uppercase mb-1.5"><span class="i18n-pt">Email</span><span class="i18n-en">Email</span></p><div class="glass rounded-2xl px-4 py-3.5 flex items-center gap-3"><iconify-icon icon="lucide:mail" class="text-[var(--grey)]"></iconify-icon><span class="font-mont text-sm text-white">rui.silva@email.pt</span></div></div>
+        <div><p class="font-oswald text-[10px] tracking-widest text-[var(--grey)] uppercase mb-1.5"><span class="i18n-pt">Telemóvel</span><span class="i18n-en">Mobile</span></p><div class="glass rounded-2xl px-4 py-3.5 flex items-center gap-3"><iconify-icon icon="lucide:phone" class="text-[var(--grey)]"></iconify-icon><span class="font-mont text-sm text-white">+351 912 345 678</span></div></div>
+        <div><p class="font-oswald text-[10px] tracking-widest text-[var(--grey)] uppercase mb-1.5"><span class="i18n-pt">Palavra-passe</span><span class="i18n-en">Password</span></p><div class="glass rounded-2xl px-4 py-3.5 flex items-center gap-3"><iconify-icon icon="lucide:lock" class="text-[var(--grey)]"></iconify-icon><span class="font-mont text-sm text-white">••••••••</span></div></div>
+      </div>
+      <label class="flex items-start gap-3 mt-5"><span class="w-5 h-5 rounded-md bg-[var(--red)] flex items-center justify-center mt-0.5"><iconify-icon icon="lucide:check" class="text-white text-xs"></iconify-icon></span><span class="font-mont text-[11px] text-[var(--grey)] leading-snug"><span class="i18n-pt">Aceito os termos, a política de privacidade e o tratamento dos meus dados (RGPD).</span><span class="i18n-en">I accept the terms, the privacy policy and the processing of my data (GDPR).</span></span></label>
+      <button type="button" data-wz-next class="btn-red mt-5"><span class="i18n-pt">CONTINUAR</span><span class="i18n-en">CONTINUE</span></button>
+      <p class="text-center font-mont text-xs text-[var(--grey)] mt-4"><span class="i18n-pt">Já tens conta?</span><span class="i18n-en">Already have an account?</span> <a id="registo-login" href="02.html" class="text-[var(--red)] font-semibold"><span class="i18n-pt">Entrar</span><span class="i18n-en">Sign in</span></a></p>
+    </div>
+
+    <!-- STEP 2 · Plano -->
+    <div class="wz-step" data-wz="2">
+      <p class="wz-eyebrow"><span class="i18n-pt">Escolhe o teu plano</span><span class="i18n-en">Choose your plan</span></p>
+      <h2 class="wz-h"><span class="i18n-pt">O TEU PLANO</span><span class="i18n-en">YOUR PLAN</span></h2>
+      <div class="mt-5">
+        <button type="button" class="selcard chamf sel" data-group="plan" data-pt="Sócio Fundador" data-en="Founding Member" data-price-pt="8€ / semana" data-price-en="€8 / week">
+          <span class="plan-tag"><span class="i18n-pt">Oferta de fundador</span><span class="i18n-en">Founder offer</span></span>
+          <span class="tick"><iconify-icon icon="lucide:check"></iconify-icon></span>
+          <div class="plan-name"><span class="i18n-pt">Sócio Fundador</span><span class="i18n-en">Founding Member</span></div>
+          <div class="plan-price">8€<small> / <span class="i18n-pt">semana</span><span class="i18n-en">week</span></small></div>
+          <div class="plan-feat"><iconify-icon icon="lucide:check-circle"></iconify-icon><span class="i18n-pt">Todos os clubes (30+)</span><span class="i18n-en">All clubs (30+)</span></div>
+          <div class="plan-feat"><iconify-icon icon="lucide:check-circle"></iconify-icon><span class="i18n-pt">Aulas e treino com PT incluídos</span><span class="i18n-en">Classes and PT training included</span></div>
+          <div class="plan-feat"><iconify-icon icon="lucide:check-circle"></iconify-icon><span class="i18n-pt">Tarifa bloqueada para sempre</span><span class="i18n-en">Rate locked forever</span></div>
+        </button>
+        <button type="button" class="selcard chamf" data-group="plan" data-pt="Total" data-en="Total" data-price-pt="39,90€ / mês" data-price-en="€39.90 / month">
+          <span class="tick"><iconify-icon icon="lucide:check"></iconify-icon></span>
+          <div class="plan-name">Total</div>
+          <div class="plan-price">39,90€<small> / <span class="i18n-pt">mês</span><span class="i18n-en">month</span></small></div>
+          <div class="plan-feat"><iconify-icon icon="lucide:check-circle"></iconify-icon><span class="i18n-pt">Todos os clubes · aulas · PT</span><span class="i18n-en">All clubs · classes · PT</span></div>
+          <div class="plan-feat"><iconify-icon icon="lucide:check-circle"></iconify-icon><span class="i18n-pt">Sem fidelização</span><span class="i18n-en">No lock-in</span></div>
+        </button>
+        <button type="button" class="selcard chamf" data-group="plan" data-pt="Base" data-en="Base" data-price-pt="24,90€ / mês" data-price-en="€24.90 / month">
+          <span class="tick"><iconify-icon icon="lucide:check"></iconify-icon></span>
+          <div class="plan-name">Base</div>
+          <div class="plan-price">24,90€<small> / <span class="i18n-pt">mês</span><span class="i18n-en">month</span></small></div>
+          <div class="plan-feat"><iconify-icon icon="lucide:check-circle"></iconify-icon><span class="i18n-pt">1 clube à escolha · horário livre</span><span class="i18n-en">1 club of choice · off-peak</span></div>
+          <div class="plan-feat"><iconify-icon icon="lucide:check-circle"></iconify-icon><span class="i18n-pt">Sem fidelização</span><span class="i18n-en">No lock-in</span></div>
+        </button>
+      </div>
+      <div class="flex gap-3 mt-5">
+        <button type="button" data-wz-back class="btn-ghost" style="flex:0 0 38%"><span class="i18n-pt">VOLTAR</span><span class="i18n-en">BACK</span></button>
+        <button type="button" data-wz-next class="btn-red" style="flex:1"><span class="i18n-pt">CONTINUAR</span><span class="i18n-en">CONTINUE</span></button>
+      </div>
+    </div>
+
+    <!-- STEP 3 · Pagamento -->
+    <div class="wz-step" data-wz="3">
+      <p class="wz-eyebrow"><span class="i18n-pt">Método de pagamento</span><span class="i18n-en">Payment method</span></p>
+      <h2 class="wz-h"><span class="i18n-pt">COMO PAGAS</span><span class="i18n-en">HOW YOU PAY</span></h2>
+      <div class="mt-5">
+        <button type="button" class="selcard chamf sel" data-group="method" data-method="mbway" data-pt="MB WAY" data-en="MB WAY">
+          <span class="tick"><iconify-icon icon="lucide:check"></iconify-icon></span>
+          <div class="flex items-center gap-3"><iconify-icon icon="lucide:smartphone" class="text-white text-xl"></iconify-icon><div><div class="mth-ttl">MB WAY</div><div class="mth-sub"><span class="i18n-pt">Confirmas no telemóvel</span><span class="i18n-en">Confirm on your phone</span></div></div></div>
+        </button>
+        <button type="button" class="selcard chamf" data-group="method" data-method="card" data-pt="Cartão" data-en="Card">
+          <span class="tick"><iconify-icon icon="lucide:check"></iconify-icon></span>
+          <div class="flex items-center gap-3"><iconify-icon icon="lucide:credit-card" class="text-white text-xl"></iconify-icon><div><div class="mth-ttl"><span class="i18n-pt">Cartão de crédito/débito</span><span class="i18n-en">Credit/debit card</span></div><div class="mth-sub">Visa · Mastercard</div></div></div>
+        </button>
+        <button type="button" class="selcard chamf" data-group="method" data-method="sepa" data-pt="Débito direto SEPA" data-en="SEPA direct debit">
+          <span class="tick"><iconify-icon icon="lucide:check"></iconify-icon></span>
+          <div class="flex items-center gap-3"><iconify-icon icon="lucide:building-2" class="text-white text-xl"></iconify-icon><div><div class="mth-ttl"><span class="i18n-pt">Débito direto SEPA</span><span class="i18n-en">SEPA direct debit</span></div><div class="mth-sub"><span class="i18n-pt">Débito mensal da conta</span><span class="i18n-en">Monthly from your bank</span></div></div></div>
+        </button>
+      </div>
+      <div class="mfields" data-for="mbway">
+        <p class="font-oswald text-[10px] tracking-widest text-[var(--grey)] uppercase mb-1.5"><span class="i18n-pt">Telemóvel MB WAY</span><span class="i18n-en">MB WAY mobile</span></p>
+        <div class="glass rounded-2xl px-4 py-3.5 flex items-center gap-3"><iconify-icon icon="lucide:smartphone" class="text-[var(--grey)]"></iconify-icon><span class="font-mont text-sm text-white">+351 912 345 678</span></div>
+      </div>
+      <div class="mfields" data-for="card" style="display:none">
+        <p class="font-oswald text-[10px] tracking-widest text-[var(--grey)] uppercase mb-1.5"><span class="i18n-pt">Número do cartão</span><span class="i18n-en">Card number</span></p>
+        <div class="glass rounded-2xl px-4 py-3.5 flex items-center gap-3"><iconify-icon icon="lucide:credit-card" class="text-[var(--grey)]"></iconify-icon><span class="font-mont text-sm text-white">•••• •••• •••• 4242</span></div>
+        <div class="flex gap-3 mt-3">
+          <div class="flex-1"><p class="font-oswald text-[10px] tracking-widest text-[var(--grey)] uppercase mb-1.5"><span class="i18n-pt">Validade</span><span class="i18n-en">Expiry</span></p><div class="glass rounded-2xl px-4 py-3.5"><span class="font-mont text-sm text-white">12/28</span></div></div>
+          <div class="flex-1"><p class="font-oswald text-[10px] tracking-widest text-[var(--grey)] uppercase mb-1.5">CVV</p><div class="glass rounded-2xl px-4 py-3.5"><span class="font-mont text-sm text-white">•••</span></div></div>
+        </div>
+      </div>
+      <div class="mfields" data-for="sepa" style="display:none">
+        <p class="font-oswald text-[10px] tracking-widest text-[var(--grey)] uppercase mb-1.5">IBAN</p>
+        <div class="glass rounded-2xl px-4 py-3.5 flex items-center gap-3"><iconify-icon icon="lucide:building-2" class="text-[var(--grey)]"></iconify-icon><span class="font-mont text-sm text-white">PT50 •••• •••• •••• •••• •••• •</span></div>
+        <p class="font-oswald text-[10px] tracking-widest text-[var(--grey)] uppercase mb-1.5 mt-3"><span class="i18n-pt">Titular</span><span class="i18n-en">Account holder</span></p>
+        <div class="glass rounded-2xl px-4 py-3.5 flex items-center gap-3"><iconify-icon icon="lucide:user" class="text-[var(--grey)]"></iconify-icon><span class="font-mont text-sm text-white">Rui Silva</span></div>
+      </div>
+      <div class="flex gap-3 mt-5">
+        <button type="button" data-wz-back class="btn-ghost" style="flex:0 0 38%"><span class="i18n-pt">VOLTAR</span><span class="i18n-en">BACK</span></button>
+        <button type="button" data-wz-next class="btn-red" style="flex:1"><span class="i18n-pt">CONTINUAR</span><span class="i18n-en">CONTINUE</span></button>
+      </div>
+    </div>
+
+    <!-- STEP 4 · Confirmar -->
+    <div class="wz-step" data-wz="4">
+      <p class="wz-eyebrow"><span class="i18n-pt">Confirma e ativa</span><span class="i18n-en">Review and activate</span></p>
+      <h2 class="wz-h"><span class="i18n-pt">QUASE LÁ</span><span class="i18n-en">ALMOST THERE</span></h2>
+      <div class="glass rounded-[20px] p-5 mt-5">
+        <div class="sumrow"><span class="k"><span class="i18n-pt">Plano</span><span class="i18n-en">Plan</span></span><span class="v" id="sum-plan"></span></div>
+        <div class="sumrow"><span class="k"><span class="i18n-pt">Preço</span><span class="i18n-en">Price</span></span><span class="v" id="sum-price"></span></div>
+        <div class="sumrow"><span class="k"><span class="i18n-pt">Pagamento</span><span class="i18n-en">Payment</span></span><span class="v" id="sum-method"></span></div>
+        <div class="sumrow"><span class="k"><span class="i18n-pt">Fidelização</span><span class="i18n-en">Lock-in</span></span><span class="v"><span class="i18n-pt">Nenhuma</span><span class="i18n-en">None</span></span></div>
+      </div>
+      <div class="flex items-start gap-2 mt-4"><iconify-icon icon="lucide:shield-check" class="text-[#13832B] mt-0.5"></iconify-icon><p class="font-mont text-[11px] text-[var(--grey)] leading-snug"><span class="i18n-pt">Cancelas ou pausas quando quiseres. A tarifa de fundador fica bloqueada enquanto fores sócio.</span><span class="i18n-en">Cancel or pause anytime. Your founder rate stays locked for as long as you are a member.</span></p></div>
+      <button type="button" data-wz-activate class="btn-red mt-5"><span class="i18n-pt">ATIVAR ADESÃO</span><span class="i18n-en">ACTIVATE MEMBERSHIP</span></button>
+      <button type="button" data-wz-back class="btn-ghost mt-3"><span class="i18n-pt">VOLTAR</span><span class="i18n-en">BACK</span></button>
+    </div>
+
+    <!-- STEP 5 · Onboarding -->
+    <div class="wz-step" data-wz="5">
+      <div class="flex flex-col items-center text-center mt-2">
+        <div class="w-16 h-16 rounded-full bg-[#13832B]/15 flex items-center justify-center"><iconify-icon icon="lucide:check" class="text-[#13832B] text-3xl"></iconify-icon></div>
+        <h2 class="font-bebas text-white text-4xl leading-none mt-4"><span class="i18n-pt">BEM-VINDO</span><span class="i18n-en">WELCOME</span><br><span class="gold-text">PHYSICAL</span></h2>
+        <p class="font-mont text-sm text-[var(--line)] mt-3"><span class="i18n-pt">Adesão ativa, Rui. Faltam só 3 passos para começares.</span><span class="i18n-en">Membership active, Rui. Just 3 steps to get started.</span></p>
+      </div>
+      <p class="font-oswald text-[11px] tracking-widest text-white uppercase mt-6 mb-1"><span class="i18n-pt">Próximos passos</span><span class="i18n-en">Next steps</span></p>
+      <a href="06.html" class="ob-step"><span class="ob-num">1</span><div class="flex-1"><p class="font-mont text-sm text-white"><span class="i18n-pt">Adicionar o cartão à Wallet</span><span class="i18n-en">Add your card to Wallet</span></p></div><iconify-icon icon="lucide:chevron-right" class="text-[var(--grey)]"></iconify-icon></a>
+      <a href="07.html" class="ob-step"><span class="ob-num">2</span><div class="flex-1"><p class="font-mont text-sm text-white"><span class="i18n-pt">Reservar a 1ª aula</span><span class="i18n-en">Book your first class</span></p></div><iconify-icon icon="lucide:chevron-right" class="text-[var(--grey)]"></iconify-icon></a>
+      <a href="17.html" class="ob-step"><span class="ob-num">3</span><div class="flex-1"><p class="font-mont text-sm text-white"><span class="i18n-pt">Completar o perfil</span><span class="i18n-en">Complete your profile</span></p></div><iconify-icon icon="lucide:chevron-right" class="text-[var(--grey)]"></iconify-icon></a>
+      <a href="05.html" class="btn-red mt-6"><span class="i18n-pt">ABRIR A APP</span><span class="i18n-en">OPEN THE APP</span></a>
+    </div>
   </main>
 
 </div>
@@ -75,6 +223,47 @@ html{ background-color:#000000; }
  },true);
  var s=null; try{s=localStorage.getItem('physical-lang');}catch(e){}
  if(s==='en') setLang('en');
+})();
+</script>
+<script id="wz-js">
+(function(){
+ var steps=[].slice.call(document.querySelectorAll('.wz-step'));
+ var segs=[].slice.call(document.querySelectorAll('.wz-seg'));
+ var bar=document.getElementById('wzbar');
+ var numEl=document.getElementById('wz-num');
+ var main=document.querySelector('main');
+ var cur=1;
+ function show(n){
+  cur=n;
+  steps.forEach(function(s){s.classList.toggle('wz-on', parseInt(s.getAttribute('data-wz'),10)===n);});
+  segs.forEach(function(s,i){s.classList.toggle('on', i<Math.min(n,4));});
+  if(bar) bar.style.display = (n>=5)?'none':'block';
+  if(numEl) numEl.textContent = Math.min(n,4);
+  if(main) main.scrollTop=0;
+ }
+ function bil(pt,en){return '<span class="i18n-pt">'+pt+'</span><span class="i18n-en">'+en+'</span>';}
+ function selected(group){return document.querySelector('.selcard.sel[data-group="'+group+'"]');}
+ function updateSummary(){
+  var p=selected('plan'), m=selected('method');
+  if(p){ var sp=document.getElementById('sum-plan'), spr=document.getElementById('sum-price');
+    if(sp) sp.innerHTML=bil(p.getAttribute('data-pt'),p.getAttribute('data-en'));
+    if(spr) spr.innerHTML=bil(p.getAttribute('data-price-pt'),p.getAttribute('data-price-en')); }
+  if(m){ var sm=document.getElementById('sum-method');
+    if(sm) sm.innerHTML=bil(m.getAttribute('data-pt'),m.getAttribute('data-en')); }
+ }
+ document.addEventListener('click',function(e){
+  var sc=e.target.closest && e.target.closest('.selcard');
+  if(sc){ e.preventDefault(); var g=sc.getAttribute('data-group');
+    document.querySelectorAll('.selcard[data-group="'+g+'"]').forEach(function(x){x.classList.toggle('sel',x===sc);});
+    if(g==='method'){ var mm=sc.getAttribute('data-method');
+      document.querySelectorAll('.mfields').forEach(function(f){f.style.display=(f.getAttribute('data-for')===mm)?'block':'none';}); }
+    updateSummary(); return; }
+  if(e.target.closest && e.target.closest('[data-wz-next]')){ e.preventDefault(); if(cur<4){ if(cur+1===4) updateSummary(); show(cur+1);} return; }
+  if(e.target.closest && e.target.closest('[data-wz-back]')){ e.preventDefault(); if(cur>1) show(cur-1); return; }
+  if(e.target.closest && e.target.closest('[data-wz-activate]')){ e.preventDefault(); show(5); return; }
+ });
+ updateSummary();
+ show(1);
 })();
 </script>
 </body></html>
